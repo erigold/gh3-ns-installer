@@ -1,44 +1,55 @@
-# Releases and manifest
+# Candidato de publicación 2026.12.17.3
 
-`release/manifest.json` is the single place that names versions, files, hashes and sizes. The page, the worker and the
-tests read it; no URL or version is written anywhere else.
+El candidato corresponde al instalador web. Usa el port `0.5.0-78d777e` para las pruebas privadas de los ZIP. El estado del manifiesto es `release-candidate` y `public_binaries_authorized` sigue en `false`. [Manifiesto](../release/manifest.json)
 
-## What a build entry says
+## Manifiesto y componentes
 
-| Field | Meaning |
+El esquema de manifiesto es 1. La revisión `x360-multi5` selecciona el build por defecto `0.5.0-78d777e`. El SHA-256 de `default.xex` determina la compatibilidad y los CRC-32 del inventario se verifican al empaquetar. El encabezado de USA Rev 1 sirve para identificar una edición no admitida. El esquema TOML 1 acepta los archivos existentes sin marca de versión. `known_installations` y `updates_installations` registran las huellas de los NRO reconocidos o ensayados. La edición del XEX determina el build de actualización.
+
+| Componente | Bytes | SHA-256 |
+|---|---:|---|
+| `builds/gh3-nx-0.5.0-78d777e.nro` (privado) | 65.599.542 | `3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd` |
+| `gh3.toml` | 5.200 | `9f0a10e6101b339eff32499c2eeb213b61dfdbe94da25999a4edf074eae422e8` |
+| `LICENSES.txt` | 63.157 | `6f64e9a8005f52b30cfe4c71deb4699ccff0b31b150166072b0f9013a0eb62c5` |
+| `default.xex` (aportado por el usuario) | 10.858.496 | `dd2ca1ab1452c69d06484653fac43d5b3efe5c4bfa87655bf8dddfa6429b873e` |
+
+Las rutas de componentes se resuelven dentro de `/gh3-ns-installer/release/` con el SHA-256 en la consulta. El worker exige tamaño y hash correctos antes de usar una descarga o una entrada de caché. El NRO del manifiesto sólo existe en la copia privada y devuelve HTTP 404 en la copia estática. Si se aprueba una vía de distribución desde otro origen, valida que el navegador pueda leer la respuesta final mediante CORS, incluidas las redirecciones. El manifiesto actual carece de URL pública para el NRO. [Descarga y verificación](../lib/release.js)
+
+El archivo local del Runtime SDK `gh3-runtime-sdk-0.5.0-78d777e.tar.gz` coincide con `2243f8bcb518ca006af120fe3a64c72d91cfa456523aed3fe09e0763dae11f51`. El Game Builder nativo de macOS ARM64 generó el NRO probado con ese SDK y el XEX del usuario. Esa compilación y su configuración se reutilizaron para la validación física de las fases 6.1 y 6.2. [Procedencia del SDK](https://github.com/erigold/gh3-ns/tree/78d777e555f90f74c00c2a78be520b5323b1eb26) · [Validación en Switch](VALIDATION-UPDATER.md)
+
+## Inventario de distribución
+
+| Artefacto | Condiciones y destino |
 |---|---|
-| `revisions[]` | Game releases. `xex_sha256` is the identity; the header (title id, media id, entry point) only names an unsupported release for the error message. A revision without `supported: true` never gets a build. |
-| `builds[].revision` | The revision the port was recompiled from. One build per executable: generated code belongs to exactly one `default.xex`. |
-| `builds[].files.{nro,config,licenses}` | `file` (relative to `release/`, or `url` for another host), `sha256`, `size`. Checked after download, before anything is packaged. |
-| `builds[].source` | Repository, Runtime SDK hash and builder that made the NRO, so the build can be traced and rebuilt. |
-| `builds[].updates_installations` | NRO SHA-256 values of installations the updater may replace. Anything else is reported as "not recognised". |
-| `builds[].config_schema` | Configuration version and minimum version accepted without a text migration. Existing unmarked TOML starts at version 1. A release that requires a migration uses the folder updater. |\n| `default_build` | Which build each revision installs. |
-| `distribution` | `status` and `public_binaries_authorized`. While it is not `public`, the page says it is a development version and `test/manifest.test.mjs` keeps authorisation `false`. |
+| Instalador y conversor estáticos, documentación y scripts de construcción | GPL-3.0 del proyecto y componentes GPL-3.0-or-later donde lo indican. Conservan atribuciones y fuentes públicas. La copia vendorizada de smol-toml 1.9.1 incluye su aviso BSD-3-Clause. |
+| Manifiesto, inventario de disco, `gh3.toml` y `LICENSES.txt` | Incluidos en el sitio. El inventario registra sólo rutas, tamaños y CRC-32. La plantilla conserva los avisos de origen y el paquete lleva los textos de licencia del port. |
+| `converter/core_bundle.zip`, `converter/xma1.wasm` y `converter/build-manifest.json` | Aptos para el sitio después de aprobar el despliegue. El ZIP contiene fuentes Python. El WASM se compila desde Onyx y el shim bajo GPL-3.0 / GPL-3.0-or-later. Conserva los avisos de las tablas FFmpeg LGPL-2.1-or-later y el enlace a la fuente correspondiente con su script de construcción. El manifiesto del conversor registra tamaño y SHA-256 de cada salida de esa compilación. |
+| Pyodide 0.27.5 | El worker lo carga de jsDelivr bajo las licencias de Pyodide y sus componentes, entre ellas MPL-2.0, PSF-2.0 y MIT/NCSA. El sitio de Pages sirve sus propios archivos estáticos. |
+| Runtime SDK | Artefacto local fuera de este despliegue. Su documentación registra licencias y fuentes del renderer, ReXGlue y Mesa/NVK, y la auditoría de ausencia de código guest. Cualquier distribución del SDK debe respetar esas condiciones y la fuente correspondiente. |
+| NRO, código guest generado y paquetes ZIP del instalador o actualizador | Uso privado. El NRO incorpora código recompilado del juego. El ZIP de instalación también incorpora el XEX y `DATA/` del usuario. |
+| ISO, XEX, `DATA/`, partidas y canciones personales | Los aporta o genera el usuario en su equipo. El paquete de Pages contiene el conversor, su fuente y sus avisos. |
 
-The SHA-256 is appended to component URLs and checked again when reading Cache Storage. The package worker caches only verified bytes. A damaged entry is removed. Network requests bypass the HTTP cache and retry one time after an interrupted or corrupt response.
+[Avisos y textos de licencia](../NOTICES.md) · [Condiciones del port](https://github.com/erigold/gh3-ns/blob/443b3dc/NOTICE) · [Código fuente correspondiente del conversor](https://github.com/erigold/gh3-ns-installer/tree/84edb10f35de9b5918b163671b4a0f25820ba8bc/tools/gh3_converter)
 
-### Configuration changes
+## Validación del candidato
 
-The update ZIP omits the TOML. The folder updater parses the existing file and inserts missing root defaults from the checked template while keeping user text. Set the release schema version when it changes. Register and test text migrations in lib/update-config.js for any incompatible version step. The worker stops before replacing port files when the TOML or its version cannot be migrated. The configuration revision marker is a TOML comment. [Merge and migration code](../lib/update-config.js)
+| Verificación | Resultado |
+|---|---|
+| Host | 57 pruebas Node, 8 pruebas Python y auditorías de contenido del repositorio y del sitio estático. La auditoría rechazó la copia privada con el NRO. |
+| Copia privada bajo `/gh3-ns-installer/` | Chrome 159 descargó el ZIP de la ISO original y el ZIP de actualización. Se leyeron las 663 entradas del ZIP de instalación y se verificaron sus CRC y SHA-256. Sólo cambió `README-INSTALL.txt` respecto a la fase 6.1. El ZIP de actualización contiene los tres archivos previstos. |
+| Copia estática bajo `/gh3-ns-installer/` | Chrome 159 comprobó el alcance del service worker, los avisos, el manifiesto y la identificación del XEX. El NRO privado devolvió 404. El conversor generó los mismos nueve archivos de la canción sintética que el ensayo anterior en navegador. |
+| Switch física | Se conserva la validación previa del NRO y de la actualización ZIP. La escritura directa a una microSD física sigue experimental. |
 
-## Development (now)
+[Comparación de navegador y CLI](VALIDATION.md#custom-song-converter-in-the-browser-pyodide-0275--xma1wasm-chrome) · [Pruebas previas en Switch](VALIDATION-UPDATER.md)
 
-`release/builds/*.nro` is **git-ignored** and exists only on a developer machine. `tools/build_site.py` leaves it out of
-the site unless `--with-builds` is given (local testing only). A site built without it identifies the game and checks
-the files, but cannot finish a package: the port binary is missing, so the download fails with "downloadFailed". The
-Pages workflow never adds it.
+## GitHub Pages
 
-## Public distribution (not authorised yet)
+El workflow manual ejecuta las suites Node y Python, verifica el conversor, construye el sitio y audita el repositorio y el árbol estático. Con `publish=false` la ejecución termina tras validar. Con `publish=true` desde `main`, el workflow carga el árbol de Pages y lo despliega con el entorno `github-pages`. La construcción de Pages usa el modo que excluye `release/builds/`. [Workflow](../.github/workflows/pages.yml)
 
-Publishing an NRO (recompiled game code) is a decision that has not been taken. When it is:
+### Pendientes para el lanzamiento
 
-1. Record the decision and its scope in `distribution` (`status: "public"`, `public_binaries_authorized: true`).
-2. Attach `gh3-nx-<version>.nro` to a GitHub Release of this repository, or `erigold/gh3-ns`.
-3. Point `files.nro.url` at the release asset and keep `sha256` and `size`. GitHub release assets do not send CORS
-   headers for browsers; check that the chosen URL can be fetched from the Pages origin (or host the asset on Pages) and
-   update `sw.js` and `lib/release.js` if it cannot.
-4. Add a build entry for each new port version and move `default_build`. List older NRO hashes in
-   `updates_installations`.
-5. Run `npm test` and `pytest -q tests`; run `bash tools/check_no_game_content.sh out/site`.
-
-Other projects having public binaries is not authorisation for ours.
+1. Autorizar el despliegue del sitio estático con el identificador de juegos y el conversor, incluido su WASM, manteniendo el NRO privado.
+2. Habilitar GitHub Pages con **Settings → Pages → Source → GitHub Actions** en `erigold/gh3-ns-installer` y ejecutar el workflow aprobado desde `main` con `publish=true`.
+3. Verificar navegación, alcance del service worker, manifiestos, licencias y conversión en el sitio público `https://erigold.github.io/gh3-ns-installer/` antes de decidir el destino del portal anterior `https://erigold.github.io/gh3-ns/`.
+4. Para ofrecer el ZIP desde el sitio público, confirmar los derechos de distribución del binario correspondiente o definir una forma de construirlo o aportarlo localmente. Validar después los componentes, sus hashes, las URLs resultantes y el flujo de descarga de extremo a extremo. La aprobación de Pages cubre el sitio estático.
+5. Para promover la escritura directa a método soportado, comprobar en un lector físico los permisos, cancelación, espacio disponible y recuperación. La validación de Safari con ISO real queda pendiente antes de anunciarlo como navegador compatible.

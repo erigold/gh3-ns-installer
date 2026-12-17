@@ -1,74 +1,43 @@
-# gh3-ns-installer
+# GH3 Switch
 
-Instalador web de **Guitar Hero III** para Nintendo Switch (port `gh3-nx`). Corre en el navegador: los archivos del
-juego nunca salen de tu computadora.
+Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo Switch (port `gh3-nx`). El navegador procesa los archivos del juego en tu computadora.
 
-> Instalador web de Guitar Hero III para Nintendo Switch. Todo se procesa localmente en el navegador; el repositorio
-> no contiene el juego ni el port compilado.
+**Candidato de publicación 2026.12.17.3.** El sitio estático identifica el disco compatible, comprueba su inventario y ofrece el conversor de canciones. Para generar un ZIP de instalación o actualización, sirve en privado una copia con el NRO verificado del manifiesto. [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
 
-**Estado: en desarrollo.** No es un instalador públicamente distribuible todavía (ver `docs/RELEASES.md`).
+## Instalación y actualización
 
-## Qué hace
+1. **Game Installer.** Selecciona una ISO compatible o su carpeta extraída con `default.xex` y `DATA/`. Descarga `gh3-switch.zip` y extráelo en la raíz de la microSD.
+2. **Game Updater.** Selecciona el `default.xex` de la instalación y descarga `gh3-switch-update.zip`. Extrae el ZIP a una carpeta temporal y copia sus tres archivos a la instalación existente. Así conservas `gh3.toml`, el juego, las canciones y las partidas.
+3. **Custom Song Converter.** Convierte canciones de Clone Hero localmente con Pyodide y WebAssembly. Copia cada carpeta de canción a la ruta de canciones personalizadas de tu instalación. [Rutas y primer arranque](docs/INSTALL.md)
 
-1. **Game Installer**: a partir de tu disco (imagen `.iso`, carpeta extraída o `default.xex` + `DATA/`), identifica la
-   versión por el SHA-256 de `default.xex`, comprueba cada archivo de `DATA/` contra el inventario del disco validado
-   (tamaño y CRC-32) y genera `sdmc:/switch/gh3-nx/` como `.zip` en streaming o escribiéndolo en una carpeta.
-2. **Game Updater**: actualiza el port en una instalación existente. El ZIP conserva `gh3.toml` al extraerlo. La escritura directa conserva las preferencias y agrega los valores predeterminados de las propiedades raíz que falten.
-3. **Custom Song Converter** (`converter/`): convierte canciones de Clone Hero al formato de GH3. Es el conversor de
-   `erigold/gh3-ns`, sin cambios, con Pyodide y WebAssembly.
+La descarga del ZIP es el método validado. La escritura directa a la microSD sigue siendo experimental hasta probar el selector, los permisos y la recuperación con un lector físico.
 
-## Versiones soportadas
-
-| Release | `default.xex` SHA-256 | Estado |
+| Navegador de escritorio | ZIP de instalación | ZIP de actualización |
 |---|---|---|
-| USA/Europe (disco de 5 idiomas) | `dd2ca1ab…9b873e` | soportada (inventario de 658 archivos) |
-| USA Rev 1 | — | no soportada: el port no está compilado para ella |
+| Chrome | Validado | Validado |
+| Edge | Validado | Pendiente de una prueba específica |
+| Firefox | Validado | Validado |
+| Safari | Pendiente con ISO real | Pendiente |
 
-Cualquier otro ejecutable se rechaza. Ver `release/manifest.json`.
+Se admite el disco Xbox 360 USA/Europe de cinco idiomas (`default.xex` SHA-256 `dd2ca1ab…9b873e`, 658 archivos en `DATA/`). El instalador rechaza USA Rev 1. [Versiones probadas y limitaciones](docs/INSTALL.md#compatibilidad-y-limitaciones)
 
-## Estructura del paquete
+## Verificar el candidato
 
-```text
-sdmc:/switch/gh3-nx/
-  gh3-nx.nro          port (del manifiesto, SHA-256 comprobado)
-  gh3.toml            configuración del port
-  LICENSES.txt
-  README-INSTALL.txt
-  game/
-    default.xex
-    DATA/...
-```
-
-Las canciones personalizadas van en `sdmc:/switch/gh3-nx/gh3/0000000000000000/415607F7/00000002/` (una carpeta por
-canción); el paquete no la crea, el `README-INSTALL.txt` lo explica.
-
-El NRO, `gh3.toml` y `LICENSES.txt` son idénticos por SHA-256 a los del paquete del Game Builder nativo de `gh3-ns`;
-`README-INSTALL.txt` es propio del instalador (texto distinto) y `game/` se copia de tu disco.
-
-## Actualizar desde el navegador
-
-Cierra el juego antes de actualizar. El ZIP de actualización contiene el NRO, las licencias y las instrucciones. Extráelo en la raíz de la microSD. Las preferencias, el juego, las canciones y las partidas permanecen en sus rutas de instalación.
-
-Para escribir directamente, selecciona la raíz de la microSD que contiene la instalación. El navegador prepara las escrituras y conserva temporalmente una copia de los archivos que va a reemplazar. Si se desconecta la tarjeta, vuelve a seleccionarla en el actualizador para recuperar el estado anterior antes de iniciar el juego. La microSD debe tener espacio para las copias y las escrituras temporales. Si el TOML contiene un error, corrígelo antes de reintentar.
-
-## Desarrollo
+Requiere Node.js, Python, pytest, NumPy, LLVM/LLD con soporte para WebAssembly y ffmpeg.
 
 ```bash
-npm test                                   # pruebas del instalador (node:test, sin dependencias)
-python3 -m venv .venv && .venv/bin/pip install pytest numpy
-.venv/bin/python -m pytest -q tests        # pruebas del conversor y equivalencia WebAssembly
-bash tools/check_no_game_content.sh        # auditoría: nada del juego en el repositorio
-python3 tools/build_site.py --out out/site # sitio estático para GitHub Pages
-python3 tools/serve.py 8194 out/site       # servidor local
+npm test
+python3 -m pytest -q tests
+bash tools/check_no_game_content.sh
+python3 tools/build_site.py --out out/pages/gh3-ns-installer
+bash tools/check_no_game_content.sh out/pages/gh3-ns-installer
+python3 tools/serve.py 8194 out/pages
 ```
 
-Para probar la descarga completa en local, copia el NRO validado a `release/builds/` (ignorado por Git) y construye con
-`--with-builds`. Ese archivo no se publica.
+Abre `http://127.0.0.1:8194/gh3-ns-installer/`. Para probar el ZIP en privado, coloca el NRO en la ruta que indica el manifiesto, `release/builds/gh3-nx-0.5.0-78d777e.nro`. Usa otra carpeta de salida y añade `--with-builds`. [Preparación de Pages y publicación](docs/RELEASES.md) · [Cambios](CHANGELOG.md)
 
-`tools/package_node.mjs <juego|imagen.iso> <salida>` genera el mismo paquete desde Node, con el código de `lib/`, para
-comparar con el navegador.
+`node tools/package_node.mjs <juego|imagen.iso> <salida>` genera el paquete desde Node para compararlo con la salida del navegador.
 
 ## Licencias
 
-GPL-3.0 (ver `LICENSE` y `NOTICES.md`). Este es un proyecto de fans no afiliado con Activision, Neversoft, Microsoft
-ni Nintendo. Usa tu propia copia legal del juego.
+El instalador se distribuye bajo GPL-3.0, con los avisos de cada dependencia. Usa tu propia copia legal del juego y conserva los paquetes de instalación y actualización para uso personal. [Licencia](LICENSE) · [Avisos](NOTICES.md) · [Inventario de distribución](docs/RELEASES.md#inventario-de-distribución)

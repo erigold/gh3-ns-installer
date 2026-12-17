@@ -42,10 +42,11 @@
     <h3>2. Package</h3>
     <div class="row">
       <button type="button" data-action="zip" disabled>Download .zip</button>
-      <button type="button" data-action="directory" class="secondary" disabled>Write to a folder (SD card)</button>
+      <button type="button" data-action="directory" class="secondary" disabled>Write to microSD (experimental)</button>
       <button type="button" data-action="file" class="secondary" disabled>Save .zip as…</button>
       <button type="button" data-action="cancel" class="danger" hidden>Cancel</button>
     </div>
+    <p class="hint">Download and extract the ZIP for the validated installation method. Direct microSD writing still needs physical validation.</p>
     <p class="hint" data-role="space"></p>
     <div class="progress" data-role="progress" hidden>
       <label>Port build <progress data-bar="download" max="1" value="0"></progress> <span data-text="download"></span></label>
@@ -67,7 +68,7 @@
     <h2>Game Updater</h2>
     <p>Updates the port in an existing <code>sdmc:/switch/gh3-nx/</code> installation without copying the game again.
       It only needs your <code>default.xex</code> to choose the build made for it. Your game files, saves and custom songs are not touched.
-      The update ZIP leaves <code>gh3.toml</code> in place. Writing to the SD card keeps your settings and adds any missing defaults.</p>
+      The update ZIP leaves <code>gh3.toml</code> in place. Experimental direct writing also adds missing configuration defaults.</p>
 
     <h3>1. Your game executable</h3>
     <div class="row">
@@ -84,7 +85,7 @@
     <h3>2. Update package</h3>
     <div class="row">
       <button type="button" data-action="zip" disabled>Download update .zip</button>
-      <button type="button" data-action="directory" class="secondary" disabled>Write to the SD card</button>
+      <button type="button" data-action="directory" class="secondary" disabled>Write to microSD (experimental)</button>
       <button type="button" data-action="cancel" class="danger" hidden>Cancel</button>
     </div>
     <p class="hint" data-role="space"></p>
@@ -95,14 +96,16 @@
     <div class="log" data-role="log"></div>
     <div class="finished" data-role="finished" hidden>
       <h3>3. On the Switch</h3>
-      <p>Extract the zip at the root of the SD card and replace the files when asked. Then start the game as usual.</p>
+      <p>Extract the ZIP to a temporary folder and copy its three files into the existing <code>switch/gh3-nx/</code> folder on the microSD. Then start the game as usual.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <p>Unofficial fan project, not affiliated with Activision, Neversoft, Microsoft or Nintendo. Use your own legally obtained copy.
-    Installer source: <a href="https://github.com/erigold/gh3-ns-installer">gh3-ns-installer</a> (GPL-3.0) ·
+    <a href="https://github.com/erigold/gh3-ns-installer">Installer source</a> ·
+    <a href="LICENSE">GPL-3.0</a> · <a href="NOTICES.md">Third-party notices</a> ·
+    <a href="https://github.com/erigold/gh3-ns-installer/blob/main/docs/INSTALL.md">Installation guide</a> ·
     Port source: <a href="https://github.com/erigold/gh3-ns">gh3-ns</a> ·
     Based on <a href="https://github.com/StevensND/nfsmw-nx-installer">nfsmw-nx-installer</a> by StevensND.</p>
 </footer>

@@ -4,7 +4,7 @@
 # Adaptado de project8-sw (tools/check_no_game_content.sh, GPL-3.0; ver NOTICE).
 #
 #   tools/check_no_game_content.sh        arquivos publicáveis do repo (versionados + não ignorados)
-#   tools/check_no_game_content.sh DIR    todos os arquivos de DIR (ex.: out/sd, o pacote do SD)
+#   tools/check_no_game_content.sh DIR    todos os arquivos de DIR (ex.: out/site)
 #
 # Confere a lista de arquivos, não as regras do .gitignore. Não há allowlist.
 # Compatível com o bash 3.2 do macOS (sem mapfile).
@@ -53,7 +53,9 @@ echo "== conferindo ${#files[@]} arquivos ($mode: $root) =="
 
 check_glob '*.xex'      'o executável do jogo está na árvore'
 check_glob '*.iso'      'uma imagem de disco está na árvore'
+check_glob '*.xiso'     'uma imagem de disco está na árvore'
 check_glob '*.img'      'uma imagem de disco está na árvore'
+check_glob '*.nro'      'um NRO privado está na árvore'
 check_glob '*.xen'      'um arquivo do disco (.pak/.pab/.fsb/.img .xen) está na árvore'
 check_glob '*.pak'      'um contêiner de assets do disco está na árvore'
 check_glob '*.pab'      'um contêiner de assets do disco está na árvore'

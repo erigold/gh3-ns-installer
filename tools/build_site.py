@@ -2,10 +2,10 @@
 """Assemble the static site for GitHub Pages: installer at the root, song converter in converter/.
 
 Reuses tools/web_converter/build_poc.py (from erigold/gh3-ns, unchanged) for the converter. The installer pages are
-copied as they are. The release folder is published *without* release/builds/: port binaries derived from the game
-are only added by a release step that has explicit authorisation (docs/RELEASES.md).
+copied with the license notices. The public site excludes release/builds/, which contains private test binaries
+derived from the game (docs/RELEASES.md).
 
-  python3 tools/build_site.py --out out/site            # development site, no NRO
+  python3 tools/build_site.py --out out/site            # release candidate site, no NRO
   python3 tools/build_site.py --out out/site --with-builds   # local testing only: includes release/builds/
 """
 from __future__ import annotations
@@ -24,6 +24,7 @@ from build_poc import build_poc  # noqa: E402
 
 INSTALLER_FILES = ("index.html", "app.js", "worker.js", "sw.js", "styles.css")
 INSTALLER_DIRS = ("lib",)
+LICENSE_FILES = ("LICENSE", "NOTICES.md", "docs/licenses/COPYING.LGPLv2.1")
 
 
 def build_site(out: Path, *, with_builds: bool = False, verify: bool = True) -> dict[str, int]:
@@ -35,6 +36,10 @@ def build_site(out: Path, *, with_builds: bool = False, verify: bool = True) -> 
         shutil.copy2(ROOT / name, out / name)
     for name in INSTALLER_DIRS:
         shutil.copytree(ROOT / name, out / name)
+    for name in LICENSE_FILES:
+        destination = out / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, destination)
 
     release = out / "release"
     shutil.copytree(ROOT / "release", release, ignore=shutil.ignore_patterns("builds") if not with_builds else None)

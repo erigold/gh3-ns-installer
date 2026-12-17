@@ -54,8 +54,8 @@ manifestPromise.then((m) => {
   const channel = document.getElementById('channel');
   if (m.distribution?.status !== 'public') {
     channel.hidden = false;
-    channel.textContent =
-      'Development version: the port builds listed here are local test artifacts and are not published.';
+    const channelName = m.distribution?.status === 'release-candidate' ? 'Release candidate' : 'Development version';
+    channel.textContent = `${channelName}: you can check your game files here. Packaging requires the port binary, which is available only on a private test server.`;
   }
 }, () => {});
 
@@ -315,7 +315,7 @@ class Tool {
         try {
           controller = await helper;
         } catch {
-          this.log('This browser window cannot stream large downloads. Use a normal (not private) window of Chrome, Edge or Firefox, or "Write to a folder".', true);
+          this.log('This browser window cannot stream large downloads. Use a regular desktop window of Chrome, Edge or Firefox.', true);
           return;
         }
       }
@@ -375,7 +375,7 @@ class Tool {
           const instructions = this.$('[data-role=finished] p');
           instructions.textContent = directUpdate
             ? 'The SD card update is complete. Eject it safely and start the game as usual.'
-            : 'Extract the update ZIP at the root of the SD card and replace the port files when asked. Then start the game as usual.';
+            : 'Extract the ZIP to a temporary folder and copy its three files into the existing switch/gh3-nx/ folder on the microSD. Then start the game as usual.';
         }
         this.$('[data-role=finished]').hidden = false;
         finish();
