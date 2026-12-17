@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "manifest_version": "2026.12.17.1",
+  "manifest_version": "2026.12.17.2",
   "distribution": {
     "status": "development",
     "public_binaries_authorized": false,
@@ -46,6 +46,7 @@
       "id": "0.5.0-78d777e",
       "port_version": "0.5.0-78d777e",
       "revision": "x360-multi5",
+      "config_schema": { "version": 1, "min_compatible": 1 },
       "source": {
         "repo": "erigold/gh3-ns",
         "runtime_sdk": "gh3-runtime-sdk-0.5.0-78d777e",

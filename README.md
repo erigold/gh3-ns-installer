@@ -13,7 +13,7 @@ juego nunca salen de tu computadora.
 1. **Game Installer**: a partir de tu disco (imagen `.iso`, carpeta extraída o `default.xex` + `DATA/`), identifica la
    versión por el SHA-256 de `default.xex`, comprueba cada archivo de `DATA/` contra el inventario del disco validado
    (tamaño y CRC-32) y genera `sdmc:/switch/gh3-nx/` como `.zip` en streaming o escribiéndolo en una carpeta.
-2. **Game Updater**: actualiza solo el port (NRO, `gh3.toml`, licencias) en una instalación existente, sin copiar el juego.
+2. **Game Updater**: actualiza el port en una instalación existente. El ZIP conserva `gh3.toml` al extraerlo. La escritura directa conserva las preferencias y agrega los valores predeterminados de las propiedades raíz que falten.
 3. **Custom Song Converter** (`converter/`): convierte canciones de Clone Hero al formato de GH3. Es el conversor de
    `erigold/gh3-ns`, sin cambios, con Pyodide y WebAssembly.
 
@@ -44,6 +44,12 @@ canción); el paquete no la crea, el `README-INSTALL.txt` lo explica.
 
 El NRO, `gh3.toml` y `LICENSES.txt` son idénticos por SHA-256 a los del paquete del Game Builder nativo de `gh3-ns`;
 `README-INSTALL.txt` es propio del instalador (texto distinto) y `game/` se copia de tu disco.
+
+## Actualizar desde el navegador
+
+Cierra el juego antes de actualizar. El ZIP de actualización contiene el NRO, las licencias y las instrucciones. Extráelo en la raíz de la microSD. Las preferencias, el juego, las canciones y las partidas permanecen en sus rutas de instalación.
+
+Para escribir directamente, selecciona la raíz de la microSD que contiene la instalación. El navegador prepara las escrituras y conserva temporalmente una copia de los archivos que va a reemplazar. Si se desconecta la tarjeta, vuelve a seleccionarla en el actualizador para recuperar el estado anterior antes de iniciar el juego. La microSD debe tener espacio para las copias y las escrituras temporales. Si el TOML contiene un error, corrígelo antes de reintentar.
 
 ## Desarrollo
 

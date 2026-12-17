@@ -12,10 +12,14 @@ tests read it; no URL or version is written anywhere else.
 | `builds[].files.{nro,config,licenses}` | `file` (relative to `release/`, or `url` for another host), `sha256`, `size`. Checked after download, before anything is packaged. |
 | `builds[].source` | Repository, Runtime SDK hash and builder that made the NRO, so the build can be traced and rebuilt. |
 | `builds[].updates_installations` | NRO SHA-256 values of installations the updater may replace. Anything else is reported as "not recognised". |
-| `default_build` | Which build each revision installs. |
+| `builds[].config_schema` | Configuration version and minimum version accepted without a text migration. Existing unmarked TOML starts at version 1. A release that requires a migration uses the folder updater. |\n| `default_build` | Which build each revision installs. |
 | `distribution` | `status` and `public_binaries_authorized`. While it is not `public`, the page says it is a development version and `test/manifest.test.mjs` keeps authorisation `false`. |
 
-The SHA-256 is appended to every download URL, so a copy kept by the browser is never confused with another version.
+The SHA-256 is appended to component URLs and checked again when reading Cache Storage. The package worker caches only verified bytes. A damaged entry is removed. Network requests bypass the HTTP cache and retry one time after an interrupted or corrupt response.
+
+### Configuration changes
+
+The update ZIP omits the TOML. The folder updater parses the existing file and inserts missing root defaults from the checked template while keeping user text. Set the release schema version when it changes. Register and test text migrations in lib/update-config.js for any incompatible version step. The worker stops before replacing port files when the TOML or its version cannot be migrated. The configuration revision marker is a TOML comment. [Merge and migration code](../lib/update-config.js)
 
 ## Development (now)
 

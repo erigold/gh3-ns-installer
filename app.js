@@ -167,12 +167,6 @@ class Tool {
     this.summary = result;
     this.renderDetected(result);
     this.setButtons();
-    if (result.build) {
-      // the program is kept by the browser now, so the package can be made even if the connection drops
-      const nro = result.build.files.nro;
-      const url = new URL(`./release/${nro.file}?sha256=${nro.sha256}`, location.href).href;
-      helper.then((controller) => controller.postMessage({ type: 'keep-program', url }), () => {});
-    }
   }
 
   async renderDetected(s) {
@@ -254,7 +248,11 @@ class Tool {
       return;
     }
     const port = s.build.files.nro.size + s.build.files.config.size + s.build.files.licenses.size;
-    const bytes = this.mode === 'full' ? port + s.gameBytes : port;
+    if (this.mode === 'update') {
+      el.textContent = `Update ZIP: about ${formatSize(port - s.build.files.config.size)}. Writing to the SD card also needs room for the backup and temporary files.`;
+      return;
+    }
+    const bytes = port + s.gameBytes;
     el.textContent = `Package size: about ${formatSize(bytes)}. A zip needs that much free space on this computer, ` +
       `and the same again on the SD card once extracted. Writing to a folder needs it only once.`;
   }
@@ -297,6 +295,7 @@ class Tool {
   async makePackage(output) {
     if (!this.ready() || this.job) return;
     const full = this.mode === 'full';
+    const directUpdate = !full && output === 'directory';
     const filename = full ? 'gh3-switch.zip' : 'gh3-switch-update.zip';
     const message = { type: 'package', source: this.source, mode: this.mode, output };
     let controller = null;
@@ -337,7 +336,7 @@ class Tool {
     const keepAlive = controller ? setInterval(() => controller.postMessage({ type: 'ping' }), 10000) : null;
     const leave = (e) => { e.preventDefault(); e.returnValue = ''; };
     window.addEventListener('beforeunload', leave);
-    this.job = { worker, timing: {} };
+    this.job = { worker, timing: {}, directUpdate };
     this.setButtons();
     const finish = () => {
       clearInterval(keepAlive);
@@ -372,11 +371,17 @@ class Tool {
         }
       } else if (data.type === 'done') {
         this.log(`Finished in ${Math.round((performance.now() - started) / 1000)} s.`);
+        if (!full) {
+          const instructions = this.$('[data-role=finished] p');
+          instructions.textContent = directUpdate
+            ? 'The SD card update is complete. Eject it safely and start the game as usual.'
+            : 'Extract the update ZIP at the root of the SD card and replace the port files when asked. Then start the game as usual.';
+        }
         this.$('[data-role=finished]').hidden = false;
         finish();
       } else if (data.type === 'error') {
         this.log(`Error: ${data.message}`, true);
-        if (data.code === 'corrupt' || data.code === 'cancelled' || data.code === 'downloadInterrupted') {
+        if (!directUpdate && ['corrupt', 'cancelled', 'downloadInterrupted'].includes(data.code)) {
           this.log(output === 'zip' ? 'The download was stopped; delete the incomplete zip.' :
             'Files already written are complete; run it again to finish the package.', true);
         }
@@ -392,10 +397,12 @@ class Tool {
 
   cancel() {
     if (!this.job) return;
-    const { worker } = this.job;
+    const { worker, directUpdate } = this.job;
     this.log('Cancelling…', true);
     worker.postMessage({ type: 'cancel' });
-    // the worker fails the download itself; if it is stuck in a read, stop it anyway
+    // A folder update needs its worker alive until the rollback finishes.
+    if (directUpdate) return;
+    // The worker fails the download itself. Stop it if it is stuck in a read.
     setTimeout(() => {
       if (this.job?.worker === worker) {
         this.log('Error: Cancelled.', true);

@@ -4,10 +4,12 @@
 // Added for GH3: inventory check, a File System Access file or folder as the output, and cancellation.
 
 import { ZipWriter, zipSize } from './lib/zip.js';
-import { identifyGame, planPackage, writePackage, InstallerError } from './lib/installer.js';
+import { identifyGame, planPackage, sha256, writePackage, InstallerError } from './lib/installer.js';
 import { fetchBuild, fetchJson } from './lib/release.js';
 import { gameFilesFrom } from './lib/sources.js';
 import { DirectoryWriter } from './lib/directory.js';
+import { mergeUpdateConfig } from './lib/update-config.js';
+import { readFile, recoverUpdate, writeUpdate } from './lib/update-directory.js';
 
 const RELEASE = new URL('./release/', self.location.href).href;
 const controller = new AbortController();
@@ -106,6 +108,25 @@ async function identify(source, manifest) {
   return identifyGame(files, manifest, (file) => fetchJson(new URL(file, RELEASE).href));
 }
 
+async function installedDirectory(selected, { sd_root: path, game_dir: gameDir }, xex) {
+  try {
+    let directory = selected;
+    for (const part of path.split('/')) directory = await directory.getDirectoryHandle(part);
+    const game = await directory.getDirectoryHandle(gameDir);
+    const installed = await readFile(game, 'default.xex');
+    if (installed?.size === xex.size && await sha256(new Uint8Array(await installed.arrayBuffer())) === xex.sha256) {
+      return directory;
+    }
+  } catch (error) {
+    if (!['NotFoundError', 'TypeMismatchError'].includes(error.name)) throw error;
+  }
+  throw new InstallerError('updateTarget', 'Select the root of the SD card with the matching installed game.');
+}
+
+function writeProgress(done, total) {
+  post({ type: 'progress', phase: 'package', done, total });
+}
+
 async function run(data) {
   const manifest = await loadManifest();
   log('Reading the game files...');
@@ -120,12 +141,38 @@ async function run(data) {
     throw new InstallerError('notReady', 'These files cannot be used for this package.');
   }
   log(`Game: ${manifest.title.name}, ${id.revision.name}. Port build ${id.build.port_version}.`);
+  const directUpdate = mode === 'update' && data.output === 'directory';
+  const allowed = [manifest.port.config_file, 'LICENSES.txt', 'README-INSTALL.txt', manifest.port.nro_file];
+  let target;
+  if (directUpdate) {
+    target = await installedDirectory(data.directory, manifest.port, id.xex);
+    if (await recoverUpdate(target, allowed)) log('Recovered the previous interrupted update.');
+  } else if (mode === 'update' && id.build.config_schema?.min_compatible > 1) {
+    throw new InstallerError('configMigration', 'This build requires checking the installed configuration. Use the folder updater.');
+  }
   log('Getting the port build...');
   const release = await fetchBuild(RELEASE, id.build, {
     signal: controller.signal,
     onProgress: (done, total) => post({ type: 'progress', phase: 'download', done, total }),
   });
   log('Port build checked (SHA-256).');
+  if (directUpdate) {
+    const installed = await readFile(target, manifest.port.config_file);
+    const existing = installed ? new Uint8Array(await installed.arrayBuffer()) : null;
+    const config = mergeUpdateConfig(existing, release.config, id.build.config_schema);
+    const root = manifest.port.sd_root + '/';
+    const planned = planPackage(id, manifest, release, { mode, updateConfig: config });
+    const entries = planned.map(({ path, bytes }) => ({ name: path.slice(root.length), bytes }));
+    entries.sort((first, second) => allowed.indexOf(first.name) - allowed.indexOf(second.name));
+    log(config ? 'Preparing the configuration and port update.' : 'Preserving your existing gh3.toml.');
+    log('Preparing the replacements and backup before writing the update.');
+    const started = performance.now();
+    const result = await writeUpdate(target, entries, allowed, {
+      signal: controller.signal, progress: writeProgress,
+    });
+    post({ type: 'done', result: { ...result, seconds: (performance.now() - started) / 1000 } });
+    return;
+  }
   const entries = planPackage(id, manifest, release, { mode });
   const total = entries.reduce((s, e) => s + e.size, 0);
   let writer;
@@ -144,7 +191,7 @@ async function run(data) {
   const started = performance.now();
   const result = await writePackage(entries, writer, {
     signal: controller.signal,
-    progress: (done, all) => post({ type: 'progress', phase: 'package', done, total: all }),
+    progress: writeProgress,
   });
   post({ type: 'done', result: { ...result, seconds: (performance.now() - started) / 1000 } });
 }
@@ -157,7 +204,14 @@ self.onmessage = async ({ data }) => {
   // The download port is listened to before anything else, so a cancelled download reaches this worker.
   const sink = data.output === 'zip' && data.port ? portSink(data.port) : null;
   try {
-    await run({ ...data, sink });
+    if (data.output === 'directory' && navigator.locks) {
+      await navigator.locks.request('gh3-installer-directory-write', { ifAvailable: true }, (lock) => {
+        if (!lock) throw new InstallerError('updateBusy', 'Another installer tab is writing to a folder. Try again once it finishes.');
+        return run({ ...data, sink });
+      });
+    } else {
+      await run({ ...data, sink });
+    }
   } catch (error) {
     activeSink = activeSink || sink;
     const message = error.message || String(error);

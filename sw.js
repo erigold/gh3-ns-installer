@@ -1,15 +1,13 @@
 // Adapted from nfsmw-nx-installer by StevensND (GPL-3.0), commit 915a9d4, by way of
 // the-simpsons-game-nx-installer by R-drg (GPL-3.0), https://github.com/R-drg/the-simpsons-game-nx-installer/blob/main/sw.js
 // (cache names and the list of page files changed).
-// Serves the zip that the page generates as a regular browser download, and keeps a copy of the page, its tools and
-// the program of each edition the user has made a package for, so a package can still be made without a connection.
+// Serves the ZIP as a regular browser download and caches the site files for offline use.
 // The generator sends the zip through a MessagePort, one chunk per "pull", so memory use stays bounded however big
 // the zip is.
 
-const PAGE_CACHE = 'gh3-ns-installer-page-v1';
-const PROGRAM_CACHE = 'gh3-ns-installer-programs';
-// Everything the page needs to make a package except the program, which is
-// kept once the player has chosen a supported game.
+const PAGE_CACHE = 'gh3-ns-installer-page-v2';
+
+// Site files for offline use. The package worker owns the verified component cache.
 const PAGE_FILES = [
   './',
   'index.html',
@@ -21,6 +19,16 @@ const PAGE_FILES = [
   'lib/iso.js',
   'lib/release.js',
   'lib/sources.js',
+  'lib/update-config.js',
+  'lib/update-directory.js',
+  'lib/vendor/smol-toml/date.js',
+  'lib/vendor/smol-toml/error.js',
+  'lib/vendor/smol-toml/extract.js',
+  'lib/vendor/smol-toml/parse.js',
+  'lib/vendor/smol-toml/primitive.js',
+  'lib/vendor/smol-toml/stringify.js',
+  'lib/vendor/smol-toml/struct.js',
+  'lib/vendor/smol-toml/util.js',
   'lib/xex.js',
   'lib/zip.js',
   'release/manifest.json',
@@ -30,15 +38,13 @@ const PAGE_FILES = [
 const NETWORK_WAIT = 4000;
 
 const jobs = new Map();
-// Programs being downloaded into the cache, by address, so two requests for the same one share the download.
-const downloading = new Map();
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) =>
   event.waitUntil(
     (async () => {
       for (const name of await caches.keys()) {
-        if (name !== PAGE_CACHE && name !== PROGRAM_CACHE) {
+        if (name.startsWith('gh3-ns-installer-page-') && name !== PAGE_CACHE) {
           await caches.delete(name);
         }
       }
@@ -57,8 +63,6 @@ self.addEventListener('message', (event) => {
     event.waitUntil(self.clients.claim());
   } else if (data.type === 'keep-page') {
     event.waitUntil(keepPage());
-  } else if (data.type === 'keep-program' && typeof data.url === 'string') {
-    event.waitUntil(keepProgram(data.url).catch(() => {}));
   }
   // "ping" messages only keep this worker alive while a download is running.
 });
@@ -78,9 +82,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || !url.protocol.startsWith('http')) {
     return;
   }
-  if (url.searchParams.has('sha256')) {
-    event.respondWith(fromPrograms(request));
-  } else if (url.origin === self.location.origin) {
+  if (url.searchParams.has('sha256')) return;
+  if (url.origin === self.location.origin) {
     const answer = fromPage(request);
     event.respondWith(answer.then((a) => a.response));
     event.waitUntil(answer.then((a) => a.stored));
@@ -173,47 +176,6 @@ function sameVersion(kept, fresh) {
     }
   }
   return false;
-}
-
-// Programs: their address names their SHA-256, so a kept copy is always the right one and is used first.
-async function fromPrograms(request) {
-  const cache = await caches.open(PROGRAM_CACHE);
-  let kept = await cache.match(request.url);
-  if (!kept) {
-    try {
-      await keepProgram(request.url);
-      kept = await cache.match(request.url);
-    } catch {
-      // it could not be kept (no room): straight from the network
-    }
-  }
-  return kept || fetch(request);
-}
-
-// Downloads a program into the cache, where it replaces the older versions of the same file.
-function keepProgram(url) {
-  if (!downloading.has(url)) {
-    const job = (async () => {
-      const cache = await caches.open(PROGRAM_CACHE);
-      if (await cache.match(url)) {
-        return;
-      }
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error(`${url}: HTTP ${response.status}`);
-      }
-      await cache.put(url, response);
-      // the older versions go only once the new one is complete, so an interrupted download leaves the old one
-      const file = withoutQuery(url);
-      for (const old of await cache.keys()) {
-        if (old.url !== url && withoutQuery(old.url) === file) {
-          await cache.delete(old);
-        }
-      }
-    })().finally(() => downloading.delete(url));
-    downloading.set(url, job);
-  }
-  return downloading.get(url);
 }
 
 // Fills the cache with the page files it does not have yet (the first visit), so the page also works offline.

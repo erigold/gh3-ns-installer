@@ -42,7 +42,7 @@ test('update package carries the port only', async () => {
   assert.equal(id.status, 'executableOnly');
   const { writer } = await buildPackage(id, g.manifest, { mode: 'update' });
   assert.deepEqual([...writer.files.keys()].sort(), [
-    `${ROOT}/LICENSES.txt`, `${ROOT}/README-INSTALL.txt`, `${ROOT}/gh3-nx.nro`, `${ROOT}/gh3.toml`,
+    `${ROOT}/LICENSES.txt`, `${ROOT}/README-INSTALL.txt`, `${ROOT}/gh3-nx.nro`,
   ]);
 });
 
