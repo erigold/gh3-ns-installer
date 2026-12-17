@@ -164,30 +164,13 @@ section { padding: 1.5rem 0 2.25rem; }
   font-size: 0.95rem;
 }
 
-/* Tool Cards */
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
-}
+/* Cards */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.35rem;
 }
-.card-featured {
-  border-color: rgba(255, 91, 46, 0.55);
-  box-shadow: 0 0 0 1px rgba(255, 91, 46, 0.15) inset;
-}
-.card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.6rem;
-}
-.card-head h3 { margin: 0; font-size: 1.15rem; }
 .badge {
   display: inline-block;
   padding: 0.2rem 0.6rem;
@@ -201,11 +184,6 @@ section { padding: 1.5rem 0 2.25rem; }
   background: rgba(250, 204, 21, 0.14);
   color: #fde047;
   border: 1px solid rgba(250, 204, 21, 0.35);
-}
-.badge-live {
-  background: rgba(45, 212, 107, 0.14);
-  color: #86efac;
-  border: 1px solid rgba(45, 212, 107, 0.35);
 }
 .card p { color: var(--muted); margin: 0 0 1rem; font-size: 0.93rem; }
 
