@@ -1,5 +1,9 @@
 # Validation record
 
+## Historical host runs
+
+The hardware checkpoint and the release candidate checks are recorded separately. [Phase 6 and 6.1 validation](VALIDATION-RC.md)
+
 Host tests only. **No run on a Nintendo Switch is recorded here**: HARDWARE PASS and GAMEPLAY PASS for packages made by
 this installer are PENDING. Date of the runs: 2026-12-17, macOS arm64, local test server (`tools/serve.py`), NRO
 `3c562b4a…efd` (the one with hardware PASS in `gh3-ns`, `docs/sessions/2026-12-14-portable-game-builder.md`).
