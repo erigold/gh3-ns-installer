@@ -1,0 +1,110 @@
+NOTICE — gh3-nx
+
+Código de terceiros copiado para este repositório.
+
+src/native/ e src/guest_pacing_stats.h
+  Renderer nativo do project8-sw (R-drg/project8-sw, commit 3393f26, versão 1.0.0),
+  src/game/src/native/ e src/game/src/guest_pacing_stats.h. GPL-3.0-or-later.
+  O project8-sw o adaptou do renderer nativo do nfsmw-nx (StevensND/nfsmw-nx,
+  GPL-3.0). Partes de native_renderer.cpp portam o backend Vulkan do ReXGlue SDK
+  (Tom Clay, BSD-3-Clause), que deriva do Xenia (Ben Vanik e contribuidores do
+  Xenia, BSD-3-Clause).
+  Mudanças aqui: thps_ → gh3_ nos nomes públicos (arquivo do sistema, namespace,
+  cvars), categoria de cvar "THPS" → "GH3", e uma linha de log por quadro
+  apresentado ("XELOG_GPU PRESENT native") para o tools/boot_test.py.
+
+cmake/switch.cmake e cmake/switch-rexglue-gcc.cmake
+  Do project8-sw (commit 3393f26): src/game/cmake/switch.cmake e
+  tools/switch/switch-rexglue-gcc.cmake. GPL-3.0-or-later. O toolchain está sem
+  mudanças; o switch.cmake troca thps_p8 → gh3 e as fontes do jogo pelas do GH3.
+
+src/dump_gate.h e tools/check_no_game_content.sh
+  Do project8-sw (commit 3393f26): src/game/src/dump_gate.h (com a tabela de
+  src/common/supported_dumps.h) e tools/check_no_game_content.sh. GPL-3.0-or-later.
+  Mudanças aqui: a tabela é gerada (tools/gen_supported_dumps.py) com o hash do
+  default.xex do GH3; a decisão (Classify) fica separada para teste; o script
+  aceita uma pasta (o pacote do SD), confere cabeçalho XEX2 por conteúdo e roda no
+  bash 3.2 do macOS.
+
+src/native/native_renderer.cpp, mudanças de 2026-10-17 (T7 do marco C)
+  Sem geometryShader (MoltenVK no macOS), quad lists viram triangle lists por
+  índices e rectangle/point lists usam o caminho TriangleStrip do tradutor SPIR-V
+  do SDK, com leitura de índices no vertex shader (src/native/native_primitive_expand.h).
+  Com geometry shader (NVK no Switch) o caminho original não muda.
+
+src/rexglue_script_input.h e src/parity_capture.h
+  Do project8-sw (commit 3393f26): src/game/src/rexglue_script_input.h e
+  src/game/src/parity_capture.h. GPL-3.0-or-later.
+  Mudanças aqui: nomes dos dispositivos sintéticos (THP8 → GH3); na captura, o
+  índice de quadro padrão vira a contagem de linhas "XELOG_GPU PRESENT" reais
+  (src/present_counter.h, novo) em vez do contador de swap do THPS na memória do
+  guest, e os endereços de relógio do THPS (mark_clock_*, mark_frame_delta) passam
+  a 0 (desligados).
+
+src/custom_songs.h e src/custom_songs.cpp
+  Implementação própria em C++23 (GPL-3.0-or-later) do mesclador automático de
+  catálogo DLC multi-pacote (_gh3ns_catalog_cache/dl2000000000*.pak.xen).
+  Nenhum código-fonte nem recurso proprietário foi copiado para este módulo.
+  Referência técnica consultada para o formato de contêineres Neversoft PAK,
+  estruturas QB big-endian do GH3 (GH3_Download_Songs, download_songlist e
+  download_songlist_props) e compatibilidade com pacotes DLC/FSB3/XMA1:
+  Onyx Music Game Toolkit (mtolly/onyx, https://github.com/mtolly/onyx,
+  GPL-3.0).
+
+tools/gh3_converter/xma/xma_encode.c, xma_encode.h e xma_tables.h
+  Codificador XMA1 em C99 copiado de Onyx Music Game Toolkit
+  (mtolly/onyx, https://github.com/mtolly/onyx, haskell/packages/onyx-lib/cbits/,
+  GPL-3.0). xma_tables.h contém tabelas Huffman e de bandas copiadas de
+  FFmpeg (libavcodec/wmaprodata.h, LGPL-2.1-or-later):
+    Copyright (c) 2007 Baptiste Coudurier, Benjamin Larsson, Ulion
+    Copyright (c) 2008 - 2009 Sascha Sommer
+  xma_encode.c referencia o decodificador FFmpeg libavcodec/wmaprodec.c.
+  tools/gh3_converter/xma/xma1_enc.c e tools/gh3_converter/xma/xma1_wasm.c
+  (com headers freestanding em wasm_include/ e script build_wasm.sh) são
+  wrappers originais em C99 sob GPL-3.0-or-later.
+
+tools/gh3_convert.py, tools/gh3_converter/ e tools/web_converter/
+  Implementação própria em Python/JS/HTML (GPL-3.0-or-later) do conversor CLI e
+  da prova de conceito/portal web 100% cliente de músicas de Clone Hero para
+  pacotes DLC do GH3 Xbox 360 / Switch. Referência técnica consultada para
+  especificação dos formatos Neversoft PAK, MidQB, metadados GH3, tabela
+  .dat.xen e criptografia FSB3: Onyx Music Game Toolkit (mtolly/onyx, GPL-3.0).
+  O modo navegador carrega em tempo de execução o Pyodide (v0.27.5, MPL-2.0,
+  com CPython PSF-2.0 e runtime Emscripten MIT/NCSA) diretamente no Web Worker
+  do usuário, sem envio de arquivos a servidores.
+
+O pacote do SD (tools/make_sd_package.sh) é só para uso pessoal: o NRO contém a
+tradução do executável do jogo (generated/) e não pode ser publicado.
+
+tools/build_runtime_sdk.py, tools/build_user_nro.py e src/guest_abi.h
+  O Runtime SDK separa os objetos do port, do ReXGlue e do Mesa/NVK das
+  funções recompiladas do jogo. O manifesto registra as origens, a ABI e
+  o SHA-256 de cada arquivo. LICENSES.txt e DISTRIBUTION.md acompanham o
+  SDK local. O código guest e o NRO são gerados localmente a partir do dump.
+
+Dependências obtidas durante o build
+  ReXGlue SDK usa BSD-3-Clause. A árvore Mesa/NVK contém componentes sob
+  licenças permissivas, predominantemente MIT. libnx e switch-tools usam ISC.
+  O link do NRO usa as portlibs Switch do devkitPro `switch-libexpat` (Expat
+  2.2.5, MIT), `switch-zlib` (zlib 1.3.1, zlib) e `switch-libzstd` (Zstandard
+  1.5.7, BSD-3-Clause ou GPL-2.0). Os textos integrais estão em
+  docs/licenses/switch-portlibs/ e acompanham LICENSES.txt no pacote SD.
+  SPIRV-Tools e MoltenVK usam Apache-2.0. glslang reúne licenças por componente
+  e SDL usa zlib. O código FFmpeg usa LGPL-2.1-or-later como base, com
+  licenças adicionais por componente conforme o LICENSE.md do submódulo.
+  Os scripts obtêm essas dependências das respectivas origens. Consulte as
+  licenças próprias de cada árvore pelos detalhes e avisos aplicáveis.
+
+Ambiente portátil do Game Builder
+  O catálogo aponta para Python Build Standalone (Astral/CPython), CMake
+  (Kitware), Ninja e o GNU Make publicado pelo Homebrew. Os arquivos são
+  obtidos dos fornecedores e mantêm os avisos de licença das distribuições.
+  Os arquivos locais de devkitPro, ReXGlue e Runtime SDK seguem as condições
+  dos componentes incorporados. O inventário e as referências estão em
+  docs/sessions/2026-12-14-portable-game-builder.md.
+
+O texto da GPL-3.0 está em LICENSE.
+
+Este repositório não distribui imagem de disco, executável original nem arquivos
+do jogo. Guitar Hero III e marcas associadas pertencem aos seus donos, que não têm
+relação com este projeto.

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GH3 Switch — Installer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>GH3 Switch</h1>
+  <p class="lead">Prepare <strong>Guitar Hero III</strong> for Nintendo Switch from your own Xbox 360 copy.
+    Everything runs in <strong>this browser</strong>: your game files are never uploaded.</p>
+  <nav>
+    <a href="#installer" data-tab="installer">Game Installer</a>
+    <a href="#updater" data-tab="updater">Game Updater</a>
+    <a href="converter/">Custom Song Converter</a>
+  </nav>
+  <p id="channel" class="notice" hidden></p>
+</header>
+
+<main>
+  <section id="installer" class="tool" data-mode="full">
+    <h2>Game Installer</h2>
+    <p>Builds the complete <code>sdmc:/switch/gh3-nx/</code> folder: the port, its settings and your game files.</p>
+
+    <h3>1. Your game</h3>
+    <div class="row">
+      <label class="button">Disc image (.iso)<input type="file" accept=".iso,.xiso,.img" data-input="iso" hidden></label>
+      <label class="button">Extracted game folder<input type="file" webkitdirectory data-input="folder" hidden></label>
+    </div>
+    <details>
+      <summary>Other ways: DATA folder and default.xex separately</summary>
+      <div class="row">
+        <label class="button secondary">DATA folder<input type="file" webkitdirectory data-input="data" hidden></label>
+        <label class="button secondary">default.xex<input type="file" accept=".xex" data-input="xex" hidden></label>
+      </div>
+    </details>
+    <p class="chosen" data-role="chosen">Nothing chosen yet.</p>
+    <div class="detected" data-role="detected" hidden></div>
+
+    <h3>2. Package</h3>
+    <div class="row">
+      <button type="button" data-action="zip" disabled>Download .zip</button>
+      <button type="button" data-action="directory" class="secondary" disabled>Write to a folder (SD card)</button>
+      <button type="button" data-action="file" class="secondary" disabled>Save .zip as…</button>
+      <button type="button" data-action="cancel" class="danger" hidden>Cancel</button>
+    </div>
+    <p class="hint" data-role="space"></p>
+    <div class="progress" data-role="progress" hidden>
+      <label>Port build <progress data-bar="download" max="1" value="0"></progress> <span data-text="download"></span></label>
+      <label>Package <progress data-bar="package" max="1" value="0"></progress> <span data-text="package"></span></label>
+    </div>
+    <div class="log" data-role="log"></div>
+    <div class="finished" data-role="finished" hidden>
+      <h3>3. On the Switch</h3>
+      <ol>
+        <li>Extract the zip at the <strong>root</strong> of the SD card (or, if you wrote to a folder, make sure it is the SD card's root). You should end up with <code>sdmc:/switch/gh3-nx/gh3-nx.nro</code> and <code>sdmc:/switch/gh3-nx/game/DATA/</code>.</li>
+        <li>Start the Homebrew Menu in <strong>Application Mode</strong>: hold <strong>R</strong> while launching an installed game. The Album (Applet Mode) does not have enough memory.</li>
+        <li>Start <strong>Guitar Hero III</strong> (<code>gh3-nx.nro</code>).</li>
+        <li>Custom songs: convert them with the <a href="converter/">Custom Song Converter</a> and copy each song folder into <code>sdmc:/switch/gh3-nx/gh3/0000000000000000/415607F7/00000002/</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="updater" class="tool" data-mode="update" hidden>
+    <h2>Game Updater</h2>
+    <p>Updates the port in an existing <code>sdmc:/switch/gh3-nx/</code> installation without copying the game again.
+      It only needs your <code>default.xex</code> to choose the build made for it. Your game files, saves and custom songs are not touched.
+      <strong>The update replaces <code>gh3.toml</code></strong>: keep a copy if you changed it.</p>
+
+    <h3>1. Your game executable</h3>
+    <div class="row">
+      <label class="button">default.xex<input type="file" accept=".xex" data-input="xex" hidden></label>
+      <label class="button secondary">…or the disc image<input type="file" accept=".iso,.xiso,.img" data-input="iso" hidden></label>
+    </div>
+    <p class="hint">Optional: choose the <code>gh3-nx.nro</code> installed on your SD card to see which version you have.</p>
+    <div class="row">
+      <label class="button secondary">Installed gh3-nx.nro<input type="file" accept=".nro" data-input="installed" hidden></label>
+    </div>
+    <p class="chosen" data-role="chosen">Nothing chosen yet.</p>
+    <div class="detected" data-role="detected" hidden></div>
+
+    <h3>2. Update package</h3>
+    <div class="row">
+      <button type="button" data-action="zip" disabled>Download update .zip</button>
+      <button type="button" data-action="directory" class="secondary" disabled>Write to the SD card</button>
+      <button type="button" data-action="cancel" class="danger" hidden>Cancel</button>
+    </div>
+    <p class="hint" data-role="space"></p>
+    <div class="progress" data-role="progress" hidden>
+      <label>Port build <progress data-bar="download" max="1" value="0"></progress> <span data-text="download"></span></label>
+      <label>Package <progress data-bar="package" max="1" value="0"></progress> <span data-text="package"></span></label>
+    </div>
+    <div class="log" data-role="log"></div>
+    <div class="finished" data-role="finished" hidden>
+      <h3>3. On the Switch</h3>
+      <p>Extract the zip at the root of the SD card and replace the files when asked. Then start the game as usual.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Unofficial fan project, not affiliated with Activision, Neversoft, Microsoft or Nintendo. Use your own legally obtained copy.
+    Installer source: <a href="https://github.com/erigold/gh3-ns-installer">gh3-ns-installer</a> (GPL-3.0) ·
+    Port source: <a href="https://github.com/erigold/gh3-ns">gh3-ns</a> ·
+    Based on <a href="https://github.com/StevensND/nfsmw-nx-installer">nfsmw-nx-installer</a> by StevensND.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+:root { --bg:#14121a; --card:#1f1c28; --fg:#ece9f2; --muted:#a49fb2; --accent:#e8b500; --good:#4ccf7a; --bad:#ff6b6b; }
+* { box-sizing: border-box; }
+body { margin:0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+header, main, footer { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+h1 { color: var(--accent); margin: 24px 0 4px; }
+.lead { color: var(--muted); }
+nav { display:flex; gap:8px; flex-wrap:wrap; margin: 12px 0; }
+nav a { color:var(--fg); text-decoration:none; padding:6px 12px; border-radius:6px; background:var(--card); }
+nav a.active { background: var(--accent); color:#000; }
+.notice { background:#3a2f00; border-left:4px solid var(--accent); padding:8px 12px; border-radius:4px; }
+.tool { background:var(--card); border-radius:10px; padding: 8px 20px 20px; margin: 16px 0; }
+.row { display:flex; gap:10px; flex-wrap:wrap; margin: 8px 0; }
+.button, button { display:inline-block; cursor:pointer; border:0; border-radius:6px; padding:9px 14px; font:inherit;
+  background:var(--accent); color:#000; font-weight:600; }
+.button.secondary, button.secondary { background:#3b3650; color:var(--fg); }
+button.danger { background: var(--bad); color:#000; }
+button:disabled { opacity:.4; cursor:not-allowed; }
+.chosen, .hint { color: var(--muted); }
+.detected { border-radius:8px; padding:10px 14px; margin:8px 0; background:#2a2636; border-left:4px solid var(--muted); }
+.detected.good { border-left-color: var(--good); }
+.detected.bad { border-left-color: var(--bad); }
+.detected .state { font-weight:700; }
+.detected.good .state { color: var(--good); }
+.detected.bad .state { color: var(--bad); }
+.detected code, .log { word-break: break-all; }
+.detected ul { max-height: 160px; overflow:auto; margin:4px 0; }
+.progress label { display:block; margin:4px 0; }
+progress { width: 50%; vertical-align: middle; }
+.log { font: 12px/1.4 ui-monospace, Menlo, monospace; background:#100e15; border-radius:6px; padding:8px; max-height:180px; overflow:auto; margin-top:8px; }
+.log:empty { display:none; }
+.log .error { color: var(--bad); }
+.finished { border-top:1px solid #3b3650; margin-top: 12px; }
+code { background:#100e15; padding:1px 4px; border-radius:3px; }
+footer { color: var(--muted); font-size: 13px; padding-bottom: 24px; }
+a { color: var(--accent); }

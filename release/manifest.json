@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "manifest_version": "2026.12.17.1",
+  "distribution": {
+    "status": "development",
+    "public_binaries_authorized": false,
+    "note": "Port builds are local development artifacts (release/builds/ is git-ignored). Publishing an NRO requires an explicit decision; see docs/RELEASES.md."
+  },
+  "title": {
+    "name": "Guitar Hero III: Legends of Rock",
+    "title_id": "415607F7"
+  },
+  "port": {
+    "name": "gh3-nx",
+    "source": "https://github.com/erigold/gh3-ns",
+    "sd_root": "switch/gh3-nx",
+    "nro_file": "gh3-nx.nro",
+    "config_file": "gh3.toml",
+    "game_dir": "game",
+    "custom_songs_dir": "gh3/0000000000000000/415607F7/00000002"
+  },
+  "revisions": [
+    {
+      "id": "x360-multi5",
+      "name": "USA/Europe (5-language disc)",
+      "title_id": "415607F7",
+      "media_id": "2C5FAD73",
+      "entry_point": "82136950",
+      "xex_sha256": "dd2ca1ab1452c69d06484653fac43d5b3efe5c4bfa87655bf8dddfa6429b873e",
+      "xex_size": 10858496,
+      "inventory": "games/x360-multi5.inventory.json",
+      "supported": true
+    },
+    {
+      "id": "x360-usa-rev1",
+      "name": "USA Rev 1",
+      "title_id": "415607F7",
+      "media_id": "43048167",
+      "entry_point": "82136AC8",
+      "supported": false,
+      "note": "Known release (tools/check_xex.py in gh3-ns). The port is not compiled for it."
+    }
+  ],
+  "builds": [
+    {
+      "id": "0.5.0-78d777e",
+      "port_version": "0.5.0-78d777e",
+      "revision": "x360-multi5",
+      "source": {
+        "repo": "erigold/gh3-ns",
+        "runtime_sdk": "gh3-runtime-sdk-0.5.0-78d777e",
+        "runtime_sdk_sha256": "2243f8bcb518ca006af120fe3a64c72d91cfa456523aed3fe09e0763dae11f51",
+        "runtime_sdk_commit": "78d777e",
+        "builder": "tools/build_user_nro.py --native-toolchain (branch feature/portable-builder, macOS ARM64)"
+      },
+      "files": {
+        "nro": {
+          "file": "builds/gh3-nx-0.5.0-78d777e.nro",
+          "sha256": "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd",
+          "size": 65599542
+        },
+        "config": {
+          "file": "gh3.toml",
+          "sha256": "9f0a10e6101b339eff32499c2eeb213b61dfdbe94da25999a4edf074eae422e8",
+          "size": 5200
+        },
+        "licenses": {
+          "file": "LICENSES.txt",
+          "sha256": "6f64e9a8005f52b30cfe4c71deb4699ccff0b31b150166072b0f9013a0eb62c5",
+          "size": 63157
+        }
+      },
+      "validation": {
+        "build": "PASS",
+        "hardware": "PASS",
+        "gameplay": "PASS",
+        "evidence": "gh3-ns docs/sessions/2026-12-14-portable-game-builder.md (Phase 5.4.1, B54)"
+      },
+      "updates_installations": [
+        "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd",
+        "d26d88a6fcd3f86292d6a6a8ccb81f4dbacd3fb8e7198f03c118eb433901465f",
+        "ba3b1ddb0a8220818bb7a3049ec0cf4a77e1a5d7c04081f58fdd100bfe6a0410"
+      ]
+    }
+  ],
+  "known_installations": {
+    "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd": "0.5.0-78d777e, macOS ARM64 native Game Builder (Phase 5.4.1)",
+    "d26d88a6fcd3f86292d6a6a8ccb81f4dbacd3fb8e7198f03c118eb433901465f": "Docker Game Builder (Phase 5.2)",
+    "ba3b1ddb0a8220818bb7a3049ec0cf4a77e1a5d7c04081f58fdd100bfe6a0410": "Windows x64 Game Builder (Phase 5.4.2)"
+  },
+  "default_build": {
+    "x360-multi5": "0.5.0-78d777e"
+  }
+}

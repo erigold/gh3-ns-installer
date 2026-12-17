@@ -1,0 +1,18 @@
+# Port builds are derived from the original game (recompiled guest code): never committed.
+release/builds/
+*.nro
+# Game content and packages
+*.xex
+*.iso
+*.xiso
+*.xen
+*.zip
+default.xex
+DATA/
+out/
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.local/
