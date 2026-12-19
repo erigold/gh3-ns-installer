@@ -46,7 +46,10 @@
       "id": "0.5.0-78d777e",
       "port_version": "0.5.0-78d777e",
       "revision": "x360-multi5",
-      "config_schema": { "version": 1, "min_compatible": 1 },
+      "config_schema": {
+        "version": 1,
+        "min_compatible": 1
+      },
       "source": {
         "repo": "erigold/gh3-ns",
         "runtime_sdk": "gh3-runtime-sdk-0.5.0-78d777e",
@@ -62,8 +65,8 @@
         },
         "config": {
           "file": "gh3.toml",
-          "sha256": "9f0a10e6101b339eff32499c2eeb213b61dfdbe94da25999a4edf074eae422e8",
-          "size": 5200
+          "sha256": "242814ad8c23e3e779dd041ccc4e1d54d4acb5cc4a194062aa1aac939324f7f1",
+          "size": 5879
         },
         "licenses": {
           "file": "LICENSES.txt",

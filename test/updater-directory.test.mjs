@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { mergeUpdateConfig } from '../lib/update-config.js';
 import { recoverUpdate, writeUpdate } from '../lib/update-directory.js';
 
@@ -189,4 +190,31 @@ test('a checked release template must agree with its manifest schema version', (
   assert.throws(() => mergeUpdateConfig(null, wrong, { version: 2, min_compatible: 1 }), {
     code: 'configMigration',
   });
+});
+
+test('upgrading an existing RC gh3.toml appends missing PERF PASS defaults without overwriting custom values', () => {
+  const template = fs.readFileSync(new URL('../release/gh3.toml', import.meta.url));
+  const existing = bytes(
+    '# user custom config\n' +
+    'gh3_renderer = "native"\n' +
+    'gh3_native_max_anisotropy = 1\n' +
+    'gh3_recovery_vblank_step = 1\n' +
+    'log_level = "debug"\n'
+  );
+  const merged = data(mergeUpdateConfig(existing, template));
+  assert.ok(merged.endsWith(data(existing)));
+  assert.match(merged, /^gpu_specialize_texture_signs = true$/m);
+  assert.match(merged, /^gh3_recovery_worker_wait = true$/m);
+  assert.match(merged, /^gh3_recovery_wake_one = true$/m);
+  assert.match(merged, /^gh3_mixer_pcm_credits = true$/m);
+  assert.match(merged, /^gh3_native_pipeline_prewarm_incremental = false$/m);
+  assert.doesNotMatch(merged, /^gh3_recovery_vblank_step = 2$/m);
+  assert.match(merged, /^gh3_recovery_vblank_step = 1$/m);
+  assert.match(merged, /^gh3_native_max_anisotropy = 1$/m);
+  assert.equal(mergeUpdateConfig(bytes(merged), template), null);
+
+  // Without custom override, gh3_recovery_vblank_step is added as an integer (2, not 2.0).
+  const legacyNoOverride = bytes('gh3_renderer = "native"\n');
+  const mergedInt = data(mergeUpdateConfig(legacyNoOverride, template));
+  assert.match(mergedInt, /^gh3_recovery_vblank_step = 2$/m);
 });
