@@ -5,7 +5,7 @@
 // The generator sends the zip through a MessagePort, one chunk per "pull", so memory use stays bounded however big
 // the zip is.
 
-const PAGE_CACHE = 'gh3-ns-installer-page-v2';
+const PAGE_CACHE = 'gh3-ns-installer-page-v3';
 
 // Site files for offline use. The package worker owns the verified component cache.
 const PAGE_FILES = [

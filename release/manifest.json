@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "manifest_version": "2026.12.17.3",
+  "manifest_version": "2026.12.20.1",
   "distribution": {
-    "status": "release-candidate",
+    "status": "stable",
     "public_binaries_authorized": false,
     "note": "The listed NRO is a private test build. It contains recompiled game code and is excluded from the Pages site. See docs/RELEASES.md."
   },
@@ -43,6 +43,52 @@
   ],
   "builds": [
     {
+      "id": "0.5.0-a2d52a3",
+      "port_version": "0.5.0-a2d52a3",
+      "revision": "x360-multi5",
+      "config_schema": {
+        "version": 1,
+        "min_compatible": 1
+      },
+      "source": {
+        "repo": "erigold/gh3-ns",
+        "runtime_sdk": "gh3-runtime-sdk-0.5.0-78d777e",
+        "runtime_sdk_sha256": "2243f8bcb518ca006af120fe3a64c72d91cfa456523aed3fe09e0763dae11f51",
+        "runtime_sdk_commit": "a2d52a3",
+        "builder": "build_exp_nro.py (main a2d52a3, D1-D6 + f242b80, devkitA64 GCC 15 macOS ARM64)"
+      },
+      "files": {
+        "nro": {
+          "file": "builds/gh3-nx-0.5.0-a2d52a3.nro",
+          "sha256": "2eefc6099493c88182e77ff4fb2f1a5a4a2582f592d14b6420600233da521c4a",
+          "size": 65706038
+        },
+        "config": {
+          "file": "gh3.toml",
+          "sha256": "242814ad8c23e3e779dd041ccc4e1d54d4acb5cc4a194062aa1aac939324f7f1",
+          "size": 5879
+        },
+        "licenses": {
+          "file": "LICENSES.txt",
+          "sha256": "6f64e9a8005f52b30cfe4c71deb4699ccff0b31b150166072b0f9013a0eb62c5",
+          "size": 63157
+        }
+      },
+      "validation": {
+        "build": "PASS",
+        "hardware": "PASS",
+        "gameplay": "PASS",
+        "evidence": "gh3-ns docs/sessions/2026-12-20-stock-30fps-release.md (Stock 720p D1-D6 + f242b80; combined4 29.899 and 29.891 FPS)"
+      },
+      "updates_installations": [
+        "2eefc6099493c88182e77ff4fb2f1a5a4a2582f592d14b6420600233da521c4a",
+        "47410300c796692f392dab8f709faba0f9281b2b819320cb3c2e93e0ea6acedd",
+        "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd",
+        "d26d88a6fcd3f86292d6a6a8ccb81f4dbacd3fb8e7198f03c118eb433901465f",
+        "ba3b1ddb0a8220818bb7a3049ec0cf4a77e1a5d7c04081f58fdd100bfe6a0410"
+      ]
+    },
+    {
       "id": "0.5.0-78d777e",
       "port_version": "0.5.0-78d777e",
       "revision": "x360-multi5",
@@ -78,7 +124,7 @@
         "build": "PASS",
         "hardware": "PASS",
         "gameplay": "PASS",
-        "evidence": "gh3-ns docs/sessions/2026-12-14-portable-game-builder.md (Phase 5.4.1, B54)"
+        "evidence": "gh3-ns docs/sessions/2026-12-14-portable-game-builder.md (Phase 5.4.1, B54; rollback RC 2026.12.17.3)"
       },
       "updates_installations": [
         "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd",
@@ -88,11 +134,13 @@
     }
   ],
   "known_installations": {
-    "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd": "0.5.0-78d777e, macOS ARM64 native Game Builder (Phase 5.4.1)",
+    "2eefc6099493c88182e77ff4fb2f1a5a4a2582f592d14b6420600233da521c4a": "0.5.0-a2d52a3, Stock 720p D1-D6 + black-frame fix (2026.12.20.1)",
+    "47410300c796692f392dab8f709faba0f9281b2b819320cb3c2e93e0ea6acedd": "0.5.0-d6-bf-fix, Stock 720p D1-D6 + f242b80 validated candidate",
+    "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd": "0.5.0-78d777e, macOS ARM64 native Game Builder (RC 2026.12.17.3)",
     "d26d88a6fcd3f86292d6a6a8ccb81f4dbacd3fb8e7198f03c118eb433901465f": "Docker Game Builder (Phase 5.2)",
     "ba3b1ddb0a8220818bb7a3049ec0cf4a77e1a5d7c04081f58fdd100bfe6a0410": "Windows x64 Game Builder (Phase 5.4.2)"
   },
   "default_build": {
-    "x360-multi5": "0.5.0-78d777e"
+    "x360-multi5": "0.5.0-a2d52a3"
   }
 }

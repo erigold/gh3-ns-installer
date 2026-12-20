@@ -1,21 +1,22 @@
-# Candidato de publicación 2026.12.17.3
+# Versión estable 2026.12.20.1
 
-El candidato corresponde al instalador web. Usa el port `0.5.0-78d777e` para las pruebas privadas de los ZIP. El estado del manifiesto es `release-candidate` y `public_binaries_authorized` sigue en `false`. [Manifiesto](../release/manifest.json)
+La versión estable del instalador web selecciona por defecto el build `0.5.0-a2d52a3` (optimizaciones D1–D6 para frecuencias stock a 720p portátil + corrección `f242b80` de micropantallazos negros) y conserva `0.5.0-78d777e` (RC `2026.12.17.3`) como referencia de rollback. El estado del manifiesto es `stable` y `public_binaries_authorized` sigue en `false`. [Manifiesto](../release/manifest.json)
 
 ## Manifiesto y componentes
 
-El esquema de manifiesto es 1. La revisión `x360-multi5` selecciona el build por defecto `0.5.0-78d777e`. El SHA-256 de `default.xex` determina la compatibilidad y los CRC-32 del inventario se verifican al empaquetar. El encabezado de USA Rev 1 sirve para identificar una edición no admitida. El esquema TOML 1 acepta los archivos existentes sin marca de versión. `known_installations` y `updates_installations` registran las huellas de los NRO reconocidos o ensayados. La edición del XEX determina el build de actualización.
+El esquema de manifiesto es 1. La revisión `x360-multi5` selecciona el build por defecto `0.5.0-a2d52a3`. El SHA-256 de `default.xex` determina la compatibilidad y los CRC-32 del inventario se verifican al empaquetar. El encabezado de USA Rev 1 sirve para identificar una edición no admitida. El esquema TOML 1 acepta los archivos existentes sin marca de versión y completa valores predeterminados faltantes en actualizaciones de carpeta sin sobrescribir preferencias personalizadas. `known_installations` y `updates_installations` registran las huellas de los NRO reconocidos o ensayados, incluido el RC anterior `0.5.0-78d777e`. La edición del XEX determina el build de actualización.
 
 | Componente | Bytes | SHA-256 |
 |---|---:|---|
-| `builds/gh3-nx-0.5.0-78d777e.nro` (privado) | 65.599.542 | `3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd` |
-| `gh3.toml` | 5.200 | `9f0a10e6101b339eff32499c2eeb213b61dfdbe94da25999a4edf074eae422e8` |
+| `builds/gh3-nx-0.5.0-a2d52a3.nro` (privado, estable) | 65.706.038 | `2eefc6099493c88182e77ff4fb2f1a5a4a2582f592d14b6420600233da521c4a` |
+| `builds/gh3-nx-0.5.0-78d777e.nro` (privado, rollback RC `2026.12.17.3`) | 65.599.542 | `3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd` |
+| `gh3.toml` (incluye 6 flags PERF PASS) | 5.879 | `242814ad8c23e3e779dd041ccc4e1d54d4acb5cc4a194062aa1aac939324f7f1` |
 | `LICENSES.txt` | 63.157 | `6f64e9a8005f52b30cfe4c71deb4699ccff0b31b150166072b0f9013a0eb62c5` |
 | `default.xex` (aportado por el usuario) | 10.858.496 | `dd2ca1ab1452c69d06484653fac43d5b3efe5c4bfa87655bf8dddfa6429b873e` |
 
 Las rutas de componentes se resuelven dentro de `/gh3-ns-installer/release/` con el SHA-256 en la consulta. El worker exige tamaño y hash correctos antes de usar una descarga o una entrada de caché. El NRO del manifiesto sólo existe en la copia privada y devuelve HTTP 404 en la copia estática. Si se aprueba una vía de distribución desde otro origen, valida que el navegador pueda leer la respuesta final mediante CORS, incluidas las redirecciones. El manifiesto actual carece de URL pública para el NRO. [Descarga y verificación](../lib/release.js)
 
-El archivo local del Runtime SDK `gh3-runtime-sdk-0.5.0-78d777e.tar.gz` coincide con `2243f8bcb518ca006af120fe3a64c72d91cfa456523aed3fe09e0763dae11f51`. El Game Builder nativo de macOS ARM64 generó el NRO probado con ese SDK y el XEX del usuario. Esa compilación y su configuración se reutilizaron para la validación física de las fases 6.1 y 6.2. [Procedencia del SDK](https://github.com/erigold/gh3-ns/tree/78d777e555f90f74c00c2a78be520b5323b1eb26) · [Validación en Switch](VALIDATION-UPDATER.md)
+El build `0.5.0-a2d52a3` se compiló directamente desde `erigold/gh3-ns` commit `a2d52a3a9486f1fcab4c9e44d60bd83eb385d931` con ELF bit-idéntico (`c9a6c5f5…fc2ca`) al candidato `f242b80` validado en Nintendo Switch OLED física a frecuencias stock (`1020 / 460,8 / 1331,2 MHz`), 720p portátil (`combined4`: `29,899` y `29,891 FPS` con *Slow Ride* en Backyard Bash, `0` huecos `≥ 100 ms`, `0,00 ms` drift, `0` micropantallazos negros). [Procedencia del port](https://github.com/erigold/gh3-ns/tree/a2d52a3a9486f1fcab4c9e44d60bd83eb385d931) · [Sesión de validación](https://github.com/erigold/gh3-ns/blob/main/docs/sessions/2026-12-20-stock-30fps-release.md)
 
 ## Inventario de distribución
 

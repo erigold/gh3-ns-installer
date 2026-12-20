@@ -4,7 +4,7 @@
 
 - Usa tu propia copia para Xbox 360 del disco USA/Europe de cinco idiomas. Puedes seleccionar la ISO, la carpeta extraída o `default.xex` y `DATA/` por separado. El instalador comprueba el SHA-256 del XEX y los tamaños y CRC-32 de los 658 archivos de `DATA/`. [Revisión y huellas](../release/manifest.json)
 - Usa la microSD de una Switch que ya pueda abrir Homebrew Menu en **Application Mode**.
-- Para empaquetar con este candidato, necesitas un servidor **privado** con el NRO exacto `0.5.0-78d777e`, `gh3.toml` y `LICENSES.txt` verificados. El sitio de Pages se prepara sin el NRO. Puedes consultar el proceso de generación local en el proyecto del port. [Componentes del candidato](RELEASES.md#manifiesto-y-componentes) · [Game Builder](https://github.com/erigold/gh3-ns#build-an-nro-from-a-local-runtime-sdk)
+- Para empaquetar con esta versión, necesitas un servidor **privado** con el NRO exacto `0.5.0-a2d52a3`, `gh3.toml` y `LICENSES.txt` verificados. El sitio de Pages se prepara sin el NRO. Puedes consultar el proceso de generación local en el proyecto del port. [Componentes de la versión](RELEASES.md#manifiesto-y-componentes) · [Game Builder](https://github.com/erigold/gh3-ns#build-an-nro-from-a-local-runtime-sdk)
 
 ## Instalar con el ZIP
 

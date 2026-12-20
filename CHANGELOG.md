@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026.12.20.1 · Versión estable · Stock 30 FPS (D1–D6) y fix de cuadros negros
+
+- Incorpora el build estable `0.5.0-a2d52a3` (SHA-256 `2eefc609…21c4a`) con las optimizaciones D1–D6 para Nintendo Switch OLED a 720p portátil en frecuencias stock (`1020 / 460,8 / 1331,2 MHz`) y la corrección `f242b80` de micropantallazos negros intermitentes en `Swap()` diferido.
+- Incluye las seis banderas del PERF PASS en `release/gh3.toml` (`6549270`), preservando valores personalizados en actualizaciones.
+- Resultados reales de validación en Switch física (frecuencias stock, `0` micropantallazos negros inesperados, `0` huecos `≥ 100 ms`, `0,00 ms` drift de audio, `0` underruns): Career Backyard Bash `29,918 FPS` mediana (`3/3` 5★); batería `combined4` en `29,899` y `29,891 FPS` con *Slow Ride* sorteada en Backyard Bash (manteniendo sin cambios el umbral histórico de `29,900 FPS`).
+- Conserva la referencia y compatibilidad de rollback hacia `2026.12.17.3` (`0.5.0-78d777e`, `3c562b4a…`). [Manifiesto](release/manifest.json)
+
 ## 2026.12.17.3 · Candidato de publicación · Fase 6.3
 
 - La descarga del ZIP es el método principal de instalación y actualización. La escritura directa a la microSD se identifica como experimental.

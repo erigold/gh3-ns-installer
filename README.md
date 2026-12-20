@@ -2,7 +2,7 @@
 
 Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo Switch (port `gh3-nx`). El navegador procesa los archivos del juego en tu computadora.
 
-**Candidato de publicación 2026.12.17.3.** El sitio estático identifica el disco compatible, comprueba su inventario y ofrece el conversor de canciones. Para generar un ZIP de instalación o actualización, sirve en privado una copia con el NRO verificado del manifiesto. [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
+**Versión estable 2026.12.20.1.** El sitio estático identifica el disco compatible, comprueba su inventario y ofrece el conversor de canciones. Para generar un ZIP de instalación o actualización, sirve en privado una copia con el NRO verificado del manifiesto. [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
 
 ## Instalación y actualización
 
@@ -34,7 +34,7 @@ bash tools/check_no_game_content.sh out/pages/gh3-ns-installer
 python3 tools/serve.py 8194 out/pages
 ```
 
-Abre `http://127.0.0.1:8194/gh3-ns-installer/`. Para probar el ZIP en privado, coloca el NRO en la ruta que indica el manifiesto, `release/builds/gh3-nx-0.5.0-78d777e.nro`. Usa otra carpeta de salida y añade `--with-builds`. [Preparación de Pages y publicación](docs/RELEASES.md) · [Cambios](CHANGELOG.md)
+Abre `http://127.0.0.1:8194/gh3-ns-installer/`. Para probar el ZIP en privado, coloca el NRO en la ruta que indica el manifiesto, `release/builds/gh3-nx-0.5.0-a2d52a3.nro`. Usa otra carpeta de salida y añade `--with-builds`. [Preparación de Pages y publicación](docs/RELEASES.md) · [Cambios](CHANGELOG.md)
 
 `node tools/package_node.mjs <juego|imagen.iso> <salida>` genera el paquete desde Node para compararlo con la salida del navegador.
 
