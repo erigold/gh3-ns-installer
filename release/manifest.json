@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "manifest_version": "2026.12.21.1",
+  "manifest_version": "2026.12.21.2",
   "distribution": {
     "status": "stable",
     "public_binaries_authorized": false,
-    "note": "The listed NRO is a private test build. It contains recompiled game code and is excluded from the Pages site. See docs/RELEASES.md."
+    "note": "The listed NRO is a private build. It contains recompiled game code and is excluded from the Pages site. See docs/RELEASES.md."
   },
   "title": {
     "name": "Guitar Hero III: Legends of Rock",

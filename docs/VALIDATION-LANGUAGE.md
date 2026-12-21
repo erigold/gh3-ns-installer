@@ -1,6 +1,6 @@
 # GH3 Switch — Validación de idiomas del installer
 
-**GO técnico para revisión del selector en instalaciones limpias.** Propuesta local basada en el installer `796b798` y la versión estable `2026.12.21.1` del port (`0.5.0-69d4437`).
+**GO técnico para el selector en instalaciones limpias.** Implementación `e14c86a`, aprobada para el installer `2026.12.21.2` con el NRO estable `0.5.0-69d4437` de la versión `2026.12.21.1`.
 
 ## Switch
 

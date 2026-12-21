@@ -1,5 +1,15 @@
 # Historial de cambios
 
+## 2026.12.21.2 · Installer estable · Selector de idioma
+
+- Las instalaciones limpias pueden elegir inglés (predeterminado), alemán, francés, español o italiano. El paquete escribe `user_language` en `gh3.toml`. Las actualizaciones conservan el idioma existente.
+- Mantiene el NRO `0.5.0-69d4437` y publica los archivos estáticos del installer en GitHub Pages. El NRO se usa desde una copia privada. [Manifiesto](release/manifest.json)
+- Los guardados de distintos idiomas pueden usar contenedores separados. Al cambiar el idioma manualmente permanece el progreso anterior en la microSD. [Validación de idiomas](docs/VALIDATION-LANGUAGE.md)
+
+## 2026.12.21.1 · Versión estable · Movimiento Joy-Con
+
+- Incorpora el NRO `0.5.0-69d4437` con controles de movimiento Joy-Con opt-in y valores predeterminados de rendimiento stock. [Notas de versión](docs/RELEASES.md#historial-de-202612211)
+
 ## 2026.12.20.1 · Versión estable · Stock 30 FPS (D1–D6) y fix de cuadros negros
 
 - Incorpora el build estable `0.5.0-a2d52a3` (SHA-256 `2eefc609…21c4a`) con las optimizaciones D1–D6 para Nintendo Switch OLED a 720p portátil en frecuencias stock (`1020 / 460,8 / 1331,2 MHz`) y la corrección `f242b80` de micropantallazos negros intermitentes en `Swap()` diferido.

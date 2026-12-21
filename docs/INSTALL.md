@@ -29,7 +29,7 @@ El ZIP y su contenido extraído ocupan aproximadamente 3,67 GB cada uno. Reserva
 
 Las canciones convertidas se copian como una carpeta por canción en `sdmc:/switch/gh3-nx/gh3/0000000000000000/415607F7/00000002/`. En el juego aparecen en **Quickplay → Setlist → L (Downloaded Songs)**.
 
-Cambiar manualmente `user_language` en `gh3.toml` puede hacer que el juego use un guardado diferente. El guardado anterior y su progreso permanecen en la microSD.
+El juego puede usar contenedores de guardado distintos según el idioma. En Switch, el guardado `Progress` de inglés quedó separado de `Progreso` en español. Al cambiar `user_language` manualmente, el juego busca el contenedor del idioma seleccionado y el progreso anterior permanece en la microSD. Volver al idioma anterior permite volver a su contenedor. [Validación en Switch](VALIDATION-LANGUAGE.md#switch)
 
 ## Actualizar con el ZIP
 

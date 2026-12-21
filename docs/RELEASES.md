@@ -1,4 +1,10 @@
-# Versión estable 2026.12.21.1
+# Installer estable 2026.12.21.2
+
+El selector escribe el idioma elegido en el TOML del paquete de instalación limpia. El actualizador conserva el idioma existente. El instalador usa el NRO estable de `2026.12.21.1`, `0.5.0-69d4437`. [Guía de instalación](INSTALL.md) · [Validación de idiomas](VALIDATION-LANGUAGE.md)
+
+Para regresar al installer anterior en Pages, usa como referencia el tag `v2026.12.21.1` y vuelve a desplegar su contenido desde `main`. Los dos installers usan el mismo NRO. [Tag de rollback](https://github.com/erigold/gh3-ns-installer/tree/v2026.12.21.1)
+
+## Historial de 2026.12.21.1
 
 El build `0.5.0-69d4437` incorpora la Fase 7.2 de movimiento Joy-Con y los seis defaults de rendimiento de Switch. Los controles de movimiento son opt-in. Los umbrales físicos de 25° para Star Power y 30° para Whammy máximo se ajustan en `gh3.toml`. La propiedad NACP acredita a `Guillerme Manhaes (original) / erigold (GH3-NS)`. [Configuración](../release/gh3.toml) · [Manifiesto](../release/manifest.json)
 
@@ -18,13 +24,14 @@ La versión estable del instalador web selecciona por defecto el build `0.5.0-a2
 
 ## Manifiesto y componentes
 
-El esquema de manifiesto es 1. La revisión `x360-multi5` selecciona el build por defecto `0.5.0-a2d52a3`. El SHA-256 de `default.xex` determina la compatibilidad y los CRC-32 del inventario se verifican al empaquetar. El encabezado de USA Rev 1 sirve para identificar una edición no admitida. El esquema TOML 1 acepta los archivos existentes sin marca de versión y completa valores predeterminados faltantes en actualizaciones de carpeta sin sobrescribir preferencias personalizadas. `known_installations` y `updates_installations` registran las huellas de los NRO reconocidos o ensayados, incluido el RC anterior `0.5.0-78d777e`. La edición del XEX determina el build de actualización.
+El esquema de manifiesto es 1. La revisión `x360-multi5` selecciona el build por defecto `0.5.0-69d4437`. El SHA-256 de `default.xex` determina la compatibilidad y los CRC-32 del inventario se verifican al empaquetar. El encabezado de USA Rev 1 sirve para identificar una edición no admitida. El esquema TOML 1 acepta los archivos existentes sin marca de versión y completa valores predeterminados faltantes en actualizaciones de carpeta conservando las preferencias personalizadas. `known_installations` y `updates_installations` registran las huellas de los NRO reconocidos o ensayados, incluido el RC anterior `0.5.0-78d777e`. La edición del XEX determina el build de actualización.
 
 | Componente | Bytes | SHA-256 |
 |---|---:|---|
-| `builds/gh3-nx-0.5.0-a2d52a3.nro` (privado, estable) | 65.706.038 | `2eefc6099493c88182e77ff4fb2f1a5a4a2582f592d14b6420600233da521c4a` |
+| `builds/gh3-nx-0.5.0-a2d52a3.nro` (privado, estable anterior) | 65.706.038 | `2eefc6099493c88182e77ff4fb2f1a5a4a2582f592d14b6420600233da521c4a` |
 | `builds/gh3-nx-0.5.0-78d777e.nro` (privado, rollback RC `2026.12.17.3`) | 65.599.542 | `3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd` |
-| `gh3.toml` (incluye 6 flags PERF PASS) | 5.879 | `242814ad8c23e3e779dd041ccc4e1d54d4acb5cc4a194062aa1aac939324f7f1` |
+| `gh3.toml` (incluye 6 flags PERF PASS y opciones Joy-Con) | 6.211 | `5864845f2dbee1925bf257acad0d3e8e940ed4e1908ac0ac89d65d5e9afb674e` |
+| `gh3-2026.12.20.1.toml` (plantilla archivada) | 5.879 | `242814ad8c23e3e779dd041ccc4e1d54d4acb5cc4a194062aa1aac939324f7f1` |
 | `LICENSES.txt` | 63.157 | `6f64e9a8005f52b30cfe4c71deb4699ccff0b31b150166072b0f9013a0eb62c5` |
 | `default.xex` (aportado por el usuario) | 10.858.496 | `dd2ca1ab1452c69d06484653fac43d5b3efe5c4bfa87655bf8dddfa6429b873e` |
 

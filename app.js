@@ -54,7 +54,11 @@ manifestPromise.then((m) => {
   const channel = document.getElementById('channel');
   if (m.distribution?.status !== 'public') {
     channel.hidden = false;
-    const channelName = m.distribution?.status === 'release-candidate' ? 'Release candidate' : 'Development version';
+    const channelNames = {
+      stable: `Stable installer ${m.manifest_version}`,
+      'release-candidate': 'Release candidate',
+    };
+    const channelName = channelNames[m.distribution?.status] ?? 'Development version';
     channel.textContent = `${channelName}: you can check your game files here. Packaging requires the port binary, which is available only on a private test server.`;
   }
 }, () => {});
