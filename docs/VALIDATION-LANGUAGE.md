@@ -36,3 +36,15 @@ Game Installer ofrece los cinco idiomas con inglés como valor inicial. El empaq
 | Construcción del sitio y controles de contenido | PASS en el repositorio y en los 41 archivos del sitio estático. |
 
 El ensayo de Chrome usó un XEX y una ISO de prueba sintéticos, los componentes verificados de la versión estable y carpetas OPFS para simular la microSD. Se cotejó el SHA-256 del NRO empaquetado. La evidencia local del navegador está en `out/phase93/chrome-final/browser.json`. La escritura directa conserva su estado experimental con microSD física. [Guía de instalación](INSTALL.md)
+
+## Paquete de la versión 2026.12.21.2 en Switch
+
+Chrome generó ambos ZIP con los componentes verificados del installer. El paquete de instalación usó una ISO Multi5 del disco original y la selección **Español**. Se extrajeron sus 663 archivos (3.663.748.033 bytes) en `sdmc:/switch/00-GH3-ES-20261221_2/gh3-nx/`. Un verificador en la Switch cotejó los 663 SHA-256 con las entradas del ZIP. La carpeta empezó sin perfil ni caché.
+
+El primer arranque desde hbmenu en Application Mode mostró «Pulsa un botón para darle caña», «Carrera», «Opciones», las dificultades y el repertorio de Partida rápida en español. La partida completa en este idioma corresponde al ensayo previo de la Fase 9.2.
+
+Se aplicaron los tres archivos del ZIP de actualización en la misma carpeta aislada. `gh3.toml` mantuvo `user_language = 5` y su SHA-256 `b4f1fd5ee908c2a7d896afc84572842daf1f48272dc3441d43e04b8d2f157c42`. Los tres archivos de `Progreso` conservaron sus hashes al aplicar el ZIP. El siguiente arranque volvió a mostrar el menú principal en español.
+
+Tras ambos arranques se cotejaron el inventario de la instalación principal y los SHA-256 de su NRO, su TOML, los tres archivos del guardado habitual y los 70 archivos de canciones personalizadas. La consola quedó en hbmenu. Los informes privados de la publicación están en `.local/phase94/`, incluidos `verified-initial.tsv`, `switch-update.json` y `switch-verified.json`.
+
+**GO de publicación.** Pasaron la instalación y actualización ZIP en Switch, las regresiones del installer y la verificación de Pages del commit `d39241b`. [Sitio publicado](https://erigold.github.io/gh3-ns-installer/) · [Ejecución de Pages](https://github.com/erigold/gh3-ns-installer/actions/runs/50888310800)

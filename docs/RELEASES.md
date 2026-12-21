@@ -68,10 +68,6 @@ El build `0.5.0-a2d52a3` se compiló directamente desde `erigold/gh3-ns` commit 
 
 El workflow manual ejecuta las suites Node y Python, verifica el conversor, construye el sitio y audita el repositorio y el árbol estático. Con `publish=false` la ejecución termina tras validar. Con `publish=true` desde `main`, el workflow carga el árbol de Pages y lo despliega con el entorno `github-pages`. La construcción de Pages usa el modo que excluye `release/builds/`. [Workflow](../.github/workflows/pages.yml)
 
-### Pendientes para el lanzamiento
+El despliegue de `2026.12.21.2` sirvió el manifiesto, los scripts y el selector esperados. Chrome verificó el alcance del service worker y la identificación del XEX. El NRO privado devolvió HTTP 404 y la generación de ZIP se validó desde la copia privada del installer. [Sitio publicado](https://erigold.github.io/gh3-ns-installer/) · [Ejecución de Pages](https://github.com/erigold/gh3-ns-installer/actions/runs/50888310800)
 
-1. Autorizar el despliegue del sitio estático con el identificador de juegos y el conversor, incluido su WASM, manteniendo el NRO privado.
-2. Habilitar GitHub Pages con **Settings → Pages → Source → GitHub Actions** en `erigold/gh3-ns-installer` y ejecutar el workflow aprobado desde `main` con `publish=true`.
-3. Verificar navegación, alcance del service worker, manifiestos, licencias y conversión en el sitio público `https://erigold.github.io/gh3-ns-installer/` antes de decidir el destino del portal anterior `https://erigold.github.io/gh3-ns/`.
-4. Para ofrecer el ZIP desde el sitio público, confirmar los derechos de distribución del binario correspondiente o definir una forma de construirlo o aportarlo localmente. Validar después los componentes, sus hashes, las URLs resultantes y el flujo de descarga de extremo a extremo. La aprobación de Pages cubre el sitio estático.
-5. Para promover la escritura directa a método soportado, comprobar en un lector físico los permisos, cancelación, espacio disponible y recuperación. La validación de Safari con ISO real queda pendiente antes de anunciarlo como navegador compatible.
+La escritura directa sigue experimental con microSD física. La validación de Safari con una ISO real queda pendiente. [Matriz de compatibilidad](INSTALL.md#compatibilidad-y-limitaciones)
