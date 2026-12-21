@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { identifyGame, planPackage, writePackage, InstallerError } from '../lib/installer.js';
 import { zipSize } from '../lib/zip.js';
+import { parse } from '../lib/vendor/smol-toml/parse.js';
 import { listIsoFiles } from '../lib/iso.js';
 import { xisoBuffer } from '../tools/make_xiso.mjs';
 import { makeGame, releaseBytes, buildPackage, memoryZip, memFile, noise } from './helpers.mjs';
@@ -27,6 +28,7 @@ test('package layout is the one the runtime reads', async () => {
     `${ROOT}/gh3.toml`,
   ]);
   assert.deepEqual(writer.files.get(`${ROOT}/game/default.xex`), g.xex);
+  assert.equal(parse(new TextDecoder().decode(writer.files.get(`${ROOT}/gh3.toml`))).user_language, 1);
   for (const [p, bytes] of Object.entries(g.data)) {
     assert.deepEqual(writer.files.get(`${ROOT}/game/${p}`), bytes, p);
   }
@@ -36,11 +38,58 @@ test('package layout is the one the runtime reads', async () => {
   assert.match(readme, /00000002/);
 });
 
+test('a clean package writes one root language for each selection and keeps the verified NRO', async () => {
+  const g = await makeGame();
+  const id = await identifyGame(g.files, g.manifest, async () => g.inventory);
+  const release = releaseBytes();
+  const template = fs.readFileSync(new URL('../release/gh3.toml', import.meta.url), 'utf8');
+  release.config = new TextEncoder().encode(template);
+  const settings = parse(template, { integersAsBigInt: true });
+  for (const language of [1, 3, 4, 5, 6]) {
+    const entries = planPackage(id, g.manifest, release, { language });
+    const text = new TextDecoder().decode(entries.find(({ path }) => path === `${ROOT}/gh3.toml`).bytes);
+    const generated = parse(text, { integersAsBigInt: true });
+    assert.equal(generated.user_language, BigInt(language));
+    assert.equal(text.replace(`user_language = ${language}\n`, ''), template);
+    delete generated.user_language;
+    assert.deepEqual(generated, settings);
+    assert.deepEqual(entries.find(({ path }) => path === `${ROOT}/gh3-nx.nro`).bytes, release.nro);
+  }
+  assert.equal(new TextDecoder().decode(release.config), template);
+});
+
+test('an existing template language is replaced at the root without changing a table key', async () => {
+  const g = await makeGame();
+  const id = await identifyGame(g.files, g.manifest, async () => g.inventory);
+  const release = releaseBytes();
+  const header = '\uFEFF# gh3-installer-config-version: 2\r\n';
+  const template = header + '"user_language" = 1\r\nscale = 1.0\r\n[custom]\r\nuser_language = 3\r\n';
+  release.config = new TextEncoder().encode(template);
+  const entries = planPackage(id, g.manifest, release, { language: 6 });
+  const text = new TextDecoder('utf-8', { ignoreBOM: true })
+    .decode(entries.find(({ path }) => path === `${ROOT}/gh3.toml`).bytes);
+  assert.ok(text.startsWith(header));
+  const parsed = parse(text, { integersAsBigInt: true });
+  assert.equal(parsed.user_language, 6n);
+  assert.equal(parsed.scale, 1);
+  assert.equal(parsed.custom.user_language, 3n);
+});
+
+test('a clean package refuses unsupported languages and can leave an installed configuration in place', async () => {
+  const g = await makeGame();
+  const id = await identifyGame(g.files, g.manifest, async () => g.inventory);
+  for (const language of [0, 2, 7, '5']) {
+    assert.throws(() => planPackage(id, g.manifest, releaseBytes(), { language }), { code: 'language' });
+  }
+  const entries = planPackage(id, g.manifest, releaseBytes(), { language: 5, preserveConfig: true });
+  assert.ok(!entries.some(({ path }) => path === `${ROOT}/gh3.toml`));
+});
+
 test('update package carries the port only', async () => {
   const g = await makeGame();
   const id = await identifyGame([g.files[0]], g.manifest, async () => g.inventory);
   assert.equal(id.status, 'executableOnly');
-  const { writer } = await buildPackage(id, g.manifest, { mode: 'update' });
+  const { writer } = await buildPackage(id, g.manifest, { mode: 'update', language: 5 });
   assert.deepEqual([...writer.files.keys()].sort(), [
     `${ROOT}/LICENSES.txt`, `${ROOT}/README-INSTALL.txt`, `${ROOT}/gh3-nx.nro`,
   ]);

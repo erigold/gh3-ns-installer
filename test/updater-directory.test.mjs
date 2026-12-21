@@ -23,6 +23,14 @@ test('a current configuration, including a BOM and unknown settings, needs no wr
   assert.equal(mergeUpdateConfig(original, bytes('anisotropy = 2\n')), null);
 });
 
+test('a folder update keeps the explicit or implicit language while adding defaults', () => {
+  const defaults = bytes('user_language = 5\nanisotropy = 2\n');
+  for (const original of ['user_language = 3 # keep\r\n[custom]\r\ndark = true\r\n',
+    '# Use the runtime language\r\n[custom]\r\ndark = true\r\n']) {
+    assert.equal(data(mergeUpdateConfig(bytes(original), defaults)), 'anisotropy = 2\r\n' + original);
+  }
+});
+
 test('invalid, ambiguous and newer TOML is refused before it can be overwritten', () => {
   const defaults = bytes('setting = 2\n');
   for (const original of ['setting = [', 'setting = 1\nsetting = 3\n']) {

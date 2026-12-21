@@ -16,6 +16,7 @@ nav a.active { background: var(--accent); color:#000; }
 button.danger { background: var(--bad); color:#000; }
 button:disabled { opacity:.4; cursor:not-allowed; }
 .chosen, .hint { color: var(--muted); }
+#install-language { font:inherit; color-scheme:dark; }
 .detected { border-radius:8px; padding:10px 14px; margin:8px 0; background:#2a2636; border-left:4px solid var(--muted); }
 .detected.good { border-left-color: var(--good); }
 .detected.bad { border-left-color: var(--bad); }

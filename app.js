@@ -146,6 +146,8 @@ class Tool {
     set('directory', ok && 'showDirectoryPicker' in window, 'showDirectoryPicker' in window);
     set('file', ok && 'showSaveFilePicker' in window, 'showSaveFilePicker' in window);
     set('cancel', busy, busy);
+    const language = this.$('#install-language');
+    if (language) language.disabled = busy;
   }
 
   async identify() {
@@ -298,6 +300,8 @@ class Tool {
     const directUpdate = !full && output === 'directory';
     const filename = full ? 'gh3-switch.zip' : 'gh3-switch-update.zip';
     const message = { type: 'package', source: this.source, mode: this.mode, output };
+    const language = this.$('#install-language');
+    if (full && language) message.language = Number(language.value);
     let controller = null;
     try {
       if (output === 'directory') {

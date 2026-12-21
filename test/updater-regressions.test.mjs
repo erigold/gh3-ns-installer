@@ -50,7 +50,7 @@ test('applying an update ZIP leaves customized TOML byte-for-byte intact', async
   const id = await identifyGame([game.files[0]], game.manifest, async () => game.inventory);
   const { writer } = await buildPackage(id, game.manifest, { mode: 'update' });
   const configPath = 'switch/gh3-nx/gh3.toml';
-  const custom = encode('# Important comment\r\nanisotropy = 1\r\n[user.mods]\r\nextra = true\r\n');
+  const custom = encode('# Important comment\r\nuser_language = 6\r\nanisotropy = 1\r\n[user.mods]\r\nextra = true\r\n');
   const installation = new Map([[configPath, custom]]);
   for (const [path, bytes] of writer.files) installation.set(path, bytes);
   assert.deepEqual(installation.get(configPath), custom);

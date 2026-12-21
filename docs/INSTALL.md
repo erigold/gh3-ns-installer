@@ -4,12 +4,12 @@
 
 - Usa tu propia copia para Xbox 360 del disco USA/Europe de cinco idiomas. Puedes seleccionar la ISO, la carpeta extraída o `default.xex` y `DATA/` por separado. El instalador comprueba el SHA-256 del XEX y los tamaños y CRC-32 de los 658 archivos de `DATA/`. [Revisión y huellas](../release/manifest.json)
 - Usa la microSD de una Switch que ya pueda abrir Homebrew Menu en **Application Mode**.
-- Para empaquetar con esta versión, necesitas un servidor **privado** con el NRO exacto `0.5.0-a2d52a3`, `gh3.toml` y `LICENSES.txt` verificados. El sitio de Pages se prepara sin el NRO. Puedes consultar el proceso de generación local en el proyecto del port. [Componentes de la versión](RELEASES.md#manifiesto-y-componentes) · [Game Builder](https://github.com/erigold/gh3-ns#build-an-nro-from-a-local-runtime-sdk)
+- Para empaquetar con esta versión, necesitas un servidor **privado** con el NRO exacto `0.5.0-69d4437`, `gh3.toml` y `LICENSES.txt` verificados. El sitio de Pages se prepara sin el NRO. Puedes consultar el proceso de generación local en el proyecto del port. [Componentes de la versión](RELEASES.md#manifiesto-y-componentes) · [Game Builder](https://github.com/erigold/gh3-ns#build-an-nro-from-a-local-runtime-sdk)
 
 ## Instalar con el ZIP
 
 1. Abre **Game Installer** en una ventana normal del navegador y proporciona el juego. Espera a que se reconozca la revisión compatible y se confirme el inventario.
-2. Pulsa **Download .zip**. Espera a que se complete `gh3-switch.zip`. Si se cancela o se interrumpe, elimina el ZIP parcial y vuelve a descargarlo.
+2. Elige el idioma del juego en **Game language for a new installation**. La opción inicial es inglés. El instalador escribe el valor de `user_language` en el `gh3.toml` del paquete. Pulsa **Download .zip** y espera a que se complete `gh3-switch.zip`. Si se cancela o se interrumpe, elimina el ZIP parcial y vuelve a descargarlo.
 3. Para una instalación nueva, extrae el ZIP en la **raíz** de la microSD. Comprueba este árbol.
 
    ```text
@@ -29,6 +29,8 @@ El ZIP y su contenido extraído ocupan aproximadamente 3,67 GB cada uno. Reserva
 
 Las canciones convertidas se copian como una carpeta por canción en `sdmc:/switch/gh3-nx/gh3/0000000000000000/415607F7/00000002/`. En el juego aparecen en **Quickplay → Setlist → L (Downloaded Songs)**.
 
+Cambiar manualmente `user_language` en `gh3.toml` puede hacer que el juego use un guardado diferente. El guardado anterior y su progreso permanecen en la microSD.
+
 ## Actualizar con el ZIP
 
 1. Cierra el juego y respalda la carpeta de instalación antes de actualizar.
@@ -36,7 +38,7 @@ Las canciones convertidas se copian como una carpeta por canción en `sdmc:/swit
 3. Descarga `gh3-switch-update.zip` y extráelo en una carpeta temporal. Copia **sólo** `gh3-nx.nro`, `LICENSES.txt` y `README-INSTALL.txt` a la carpeta existente `switch/gh3-nx/`. Reemplaza esos archivos individualmente y conserva la carpeta de destino. El ZIP omite `gh3.toml`, `game/`, las canciones y las partidas.
 4. Expulsa la microSD con seguridad y abre el juego desde la misma instalación.
 
-El esquema de configuración del candidato es 1 y admite el TOML existente sin marca de versión. Si los archivos del servidor llegan dañados o incompletos, el instalador descarta los bytes inválidos y permite reintentar desde el navegador. [Validación del actualizador](VALIDATION-UPDATER.md)
+El actualizador conserva el idioma existente. El esquema de configuración del candidato es 1 y admite el TOML existente sin marca de versión. Si los archivos del servidor llegan dañados o incompletos, el instalador descarta los bytes inválidos y permite reintentar desde el navegador. [Validación del actualizador](VALIDATION-UPDATER.md)
 
 ## Compatibilidad y limitaciones
 

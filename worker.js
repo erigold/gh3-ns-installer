@@ -108,10 +108,27 @@ async function identify(source, manifest) {
   return identifyGame(files, manifest, (file) => fetchJson(new URL(file, RELEASE).href));
 }
 
+async function portDirectory(directory, path) {
+  for (const part of path.split('/')) directory = await directory.getDirectoryHandle(part);
+  return directory;
+}
+
+async function hasInstallation(selected, { sd_root: path, config_file: configFile, game_dir: gameDir }) {
+  try {
+    const directory = await portDirectory(selected, path);
+    const config = await readFile(directory, configFile);
+    if (config?.size) return true;
+    const game = await directory.getDirectoryHandle(gameDir);
+    return Boolean(await readFile(game, 'default.xex'));
+  } catch (error) {
+    if (error.name !== 'NotFoundError') throw error;
+    return false;
+  }
+}
+
 async function installedDirectory(selected, { sd_root: path, game_dir: gameDir }, xex) {
   try {
-    let directory = selected;
-    for (const part of path.split('/')) directory = await directory.getDirectoryHandle(part);
+    const directory = await portDirectory(selected, path);
     const game = await directory.getDirectoryHandle(gameDir);
     const installed = await readFile(game, 'default.xex');
     if (installed?.size === xex.size && await sha256(new Uint8Array(await installed.arrayBuffer())) === xex.sha256) {
@@ -173,7 +190,10 @@ async function run(data) {
     post({ type: 'done', result: { ...result, seconds: (performance.now() - started) / 1000 } });
     return;
   }
-  const entries = planPackage(id, manifest, release, { mode });
+  const preserveConfig = mode === 'full' && data.output === 'directory' &&
+    await hasInstallation(data.directory, manifest.port);
+  if (preserveConfig) log('Preserving the existing installation language.');
+  const entries = planPackage(id, manifest, release, { mode, language: data.language, preserveConfig });
   const total = entries.reduce((s, e) => s + e.size, 0);
   let writer;
   if (data.output === 'directory') {
