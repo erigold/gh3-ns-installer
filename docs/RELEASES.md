@@ -1,4 +1,18 @@
-# Versión estable 2026.12.20.1
+# Versión estable 2026.12.21.1
+
+El build `0.5.0-69d4437` incorpora la Fase 7.2 de movimiento Joy-Con y los seis defaults de rendimiento de Switch. Los controles de movimiento son opt-in. Los umbrales físicos de 25° para Star Power y 30° para Whammy máximo se ajustan en `gh3.toml`. La propiedad NACP acredita a `Guillerme Manhaes (original) / erigold (GH3-NS)`. [Configuración](../release/gh3.toml) · [Manifiesto](../release/manifest.json)
+
+| Componente | Bytes | SHA-256 |
+|---|---:|---|
+| `builds/gh3-nx-0.5.0-69d4437.nro` (privado) | 65.734.710 | `cdc70107d79b70643365ddf0d8527a2b7cbca4c5e99371ada88fcbad76d976d7` |
+
+### Rollback a 2026.12.20.1
+
+Para volver en la consola, cierra el juego y sustituye `switch/gh3-nx/gh3-nx.nro` por la copia privada de `0.5.0-a2d52a3` con el SHA-256 de la tabla histórica. Conserva el TOML y las partidas. Si tu TOML es anterior al perfil stock, completa las claves de rendimiento ausentes desde la plantilla archivada y conserva tus asignaciones explícitas. El manifiesto conserva la entrada anterior y su plantilla exacta.
+
+Para restaurar Pages, revierte el commit de publicación del instalador y ejecuta el workflow de Pages desde `main`. El tag `v2026.12.20.1` identifica el árbol publicado anterior. [Plantilla archivada](../release/gh3-2026.12.20.1.toml) · [Tag de rollback](https://github.com/erigold/gh3-ns-installer/tree/v2026.12.20.1)
+
+## Historial de 2026.12.20.1
 
 La versión estable del instalador web selecciona por defecto el build `0.5.0-a2d52a3` (optimizaciones D1–D6 para frecuencias stock a 720p portátil + corrección `f242b80` de micropantallazos negros) y conserva `0.5.0-78d777e` (RC `2026.12.17.3`) como referencia de rollback. El estado del manifiesto es `stable` y `public_binaries_authorized` sigue en `false`. [Manifiesto](../release/manifest.json)
 

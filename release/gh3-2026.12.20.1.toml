@@ -1,0 +1,95 @@
+# gh3-nx settings. This file sits next to gh3-nx.nro (the runtime reads <app>.toml beside the
+# executable). The game itself goes in game/, next to this file, from your own disc.
+#
+# Starting point, not yet tested on a Switch: the GPU values are the ones project8-sw shipped for
+# the same engine (Neversoft) on an OLED Switch in handheld mode. Change one at a time.
+
+# Draw with the port's own Vulkan renderer. "xenos" uses the SDK's emulated Xbox 360 GPU instead:
+# correct but far too slow to play (1-5 fps).
+gh3_renderer = "native"
+
+# Present (F3.2): o presenter do SDK apresenta de um anel de 3 slots de saída, um submit por quadro,
+# e espera só o slot reutilizado. IMMEDIATE quando o NVK oferece (não espera o vblank); já é o padrão
+# do SDK, escrito aqui para o pacote não depender do padrão. Nunca um quarto work slot.
+vulkan_allow_present_mode_immediate = true
+
+# One sample per pixel; true renders the game's multisampled targets with their samples.
+gh3_native_msaa = false
+# O palco (superfície 4x de pitch P) com 1 amostra por pixel de guest, subindo por blit para o alvo 1x de
+# pitch 2P que o jogo lê; true desenha as amostras como pixels (4x os pixels, ~31-36 ms de GPU/quadro).
+gh3_native_msaa_as_samples = false
+# Upper bound on anisotropic texture filtering (1-16).
+gh3_native_max_anisotropy = 2
+# Depth in 32 bits per pixel instead of 64.
+gh3_native_depth24 = true
+# Ritmo dos quadros. Num jogo de ritmo, quadro irregular pesa mais que FPS. Portátil: 30 FPS cravados
+# (2 vblanks; a GPU a 460,8 MHz não sustenta 60). Dock: 60 FPS (GPU a 768 MHz). Encaixar ou tirar do dock
+# troca na hora. O quadro é segurado antes de apresentar para ficarem igualmente espaçados; um quadro atrasado
+# segue na hora e reancora (sem dormir um quadro a mais).
+gh3_frame_vblanks_handheld = 2
+gh3_frame_vblanks_docked = 1
+gh3_pace_before_present = true
+
+# Make the draws' Vulkan calls on a second thread.
+gh3_native_record_thread = true
+# Log GPU time by render pass. For measuring only.
+gh3_native_gpu_profile = false
+
+# Cede o núcleo quando um thread do jogo gira no contador de quadro (src/guest_waits.h). Ligado por
+# padrão no Switch, onde o processo só tem 3 núcleos; false volta ao comportamento antigo para comparar.
+gh3_guest_waits = true
+# ZCULL (pixels escondidos pulados pela GPU). Exige o patch local do Mesa (patches/mesa-switch/
+# 0005-...) e loadOp=CLEAR no depth; medir no Switch antes de ligar por padrão.
+gh3_native_zcull = false
+# Pula a espera de vblank de um frame atrasado. Medido no Switch: sem ganho (os frames lentos do GH3
+# são 50-78 ms arbitrários, trabalho do próprio jogo, não múltiplos do tick de 16,7 ms). Fica desligado.
+gh3_vblank_late_no_wait = false
+# Modo desempenho: pula o passe de bloom (src/native/native_renderer.cpp). Sem o bloom some também
+# o esbranquiçado da cena (o brilho excessivo do T9 era o bloom). Sombras reais (depth-only
+# 1024x1024 e 512x512) permanecem ativas como no PERF PASS de referência; o filtro antigo de
+# skip_shadows (c0 base 0 pitch 160) pulava na verdade o Clear() dos 6 impostores da plateia.
+gh3_native_skip_shadows = false
+gh3_native_skip_bloom = true
+# Cena 3D abaixo da resolução da HUD (src/native/native_scene_scale.h). 1.0 desliga. Medido no Switch
+# (2026-10-23, portátil 460,8 MHz): a 0.65 a GPU foi a ~23 ms por quadro contra 13,5 ms a 1.0 — a cena fica
+# 3 ms mais barata, mas as cópias de profundidade entre a imagem cheia e a escalada custam 5 ms e ~20
+# draws de efeitos perdem a profundidade (sem early-z). Volta quando essas cópias saírem.
+gh3_native_scene_scale = 1.0
+# Controlador dinâmico 0.65-1.0 em passos de 0.05 para caber em 16.7 ms (histerese de 3 quadros e 0.6 s
+# no mesmo nível; src/native/native_scene_dynamic.h). A escala acima é só o ponto de partida.
+gh3_native_scene_dynamic = false
+# Upscaler do blit que sobe a cena escalada para 1280x720, no lugar do LINEAR: linear | cas | fsr1
+# (T47). O cas é o CAS (FidelityFX, T32) que compensa o borrão de renderizar a 0.65; o fsr1 é a etapa
+# EASU do FSR1 (upscale adaptativo de borda). Só atuam com o alvo de cor R8G8B8A8_UNORM; o resto segue
+# LINEAR. O bool gh3_native_scene_cas=true ainda seleciona o cas quando este é linear.
+gh3_native_scene_upscale = "fsr1"
+gh3_native_scene_cas = false
+gh3_native_scene_cas_sharpness = 0.2
+# spirv-opt nos shaders traduzidos (F2.2/T35). OBRIGATÓRIO no Switch: sem ele o NAK leva segundos por pipeline
+# (quadros de 13-29 s, tela preta após a intro; medido 2026-10-23). O custo é no boot: roda a cada abertura
+# junto com o pré-aquecimento (~40 s com um núcleo a 100 %, intro lenta e áudio cortando) — o conserto é
+# guardar o resultado em cache, não desligar.
+gh3_native_spirv_opt = true
+gh3_native_shader_simplify = true
+# Compila no primeiro uso para desenhar a pista e as notas desde o início, mesmo com cache vazio.
+gh3_native_async_pipelines = false
+# Pré-aquecimento completo dos pipelines em cache no arranque (evita compilações tardias em jogo).
+gh3_native_pipeline_prewarm_incremental = false
+# Especializa o sinal de amostragem de texturas no tradutor SPIR-V (reduz custo dos shaders na GPU).
+gpu_specialize_texture_signs = true
+# Sincronização dos workers de jobs do guest e fila de comandos no Switch (PERF PASS).
+gh3_recovery_worker_wait = true
+gh3_recovery_wake_one = true
+# Alinha o passo de vblank do motor convidado (sub_822BF0F8) ao ritmo de 30 FPS (2 vblanks).
+gh3_recovery_vblank_step = 2
+# Posse versionada do anel PCM do mixer Xenon (evita contenção e descompasso de áudio).
+gh3_mixer_pcm_credits = true
+# Loga a contagem de cedências a cada 4096. Diagnóstico.
+gh3_guest_waits_stats = false
+
+# No portátil, pede o modo de GPU oficial de 460,8 MHz (apm 0x92220008) e volta ao padrão ao sair
+# (src/switch_apm.h).
+gh3_switch_gpu_boost = true
+
+# The log goes to logs/ next to the NRO.
+log_level = "info"

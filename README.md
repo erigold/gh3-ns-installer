@@ -2,7 +2,7 @@
 
 Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo Switch (port `gh3-nx`). El navegador procesa los archivos del juego en tu computadora.
 
-**Versión estable 2026.12.20.1.** El sitio estático identifica el disco compatible, comprueba su inventario y ofrece el conversor de canciones. Para generar un ZIP de instalación o actualización, sirve en privado una copia con el NRO verificado del manifiesto. [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
+**Versión estable 2026.12.21.1.** Incluye los controles de movimiento Joy-Con opt-in y los valores de rendimiento stock predeterminados en Switch. El sitio estático identifica el disco compatible, comprueba su inventario y ofrece el conversor de canciones. Para generar un ZIP de instalación o actualización, sirve en privado una copia con el NRO verificado del manifiesto. [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
 
 ## Instalación y actualización
 

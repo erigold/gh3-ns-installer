@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "manifest_version": "2026.12.20.1",
+  "manifest_version": "2026.12.21.1",
   "distribution": {
     "status": "stable",
     "public_binaries_authorized": false,
@@ -43,6 +43,53 @@
   ],
   "builds": [
     {
+      "id": "0.5.0-69d4437",
+      "port_version": "0.5.0-69d4437",
+      "revision": "x360-multi5",
+      "config_schema": {
+        "version": 1,
+        "min_compatible": 1
+      },
+      "source": {
+        "repo": "erigold/gh3-ns",
+        "runtime_sdk": "gh3-runtime-sdk-0.5.0-78d777e",
+        "runtime_sdk_sha256": "2243f8bcb518ca006af120fe3a64c72d91cfa456523aed3fe09e0763dae11f51",
+        "runtime_sdk_commit": "69d44374ddc0aefa3f3879f554dd329f30cf5a8d",
+        "builder": "GCC 15.2.0 ARM64, a2d52a3 guest objects; relink with Phase 7.2, Switch defaults and ad90152 NACP attribution"
+      },
+      "files": {
+        "nro": {
+          "file": "builds/gh3-nx-0.5.0-69d4437.nro",
+          "sha256": "cdc70107d79b70643365ddf0d8527a2b7cbca4c5e99371ada88fcbad76d976d7",
+          "size": 65734710
+        },
+        "config": {
+          "file": "gh3.toml",
+          "sha256": "5864845f2dbee1925bf257acad0d3e8e940ed4e1908ac0ac89d65d5e9afb674e",
+          "size": 6211
+        },
+        "licenses": {
+          "file": "LICENSES.txt",
+          "sha256": "6f64e9a8005f52b30cfe4c71deb4699ccff0b31b150166072b0f9013a0eb62c5",
+          "size": 63157
+        }
+      },
+      "validation": {
+        "build": "PASS",
+        "hardware": "PASS",
+        "gameplay": "PASS",
+        "evidence": "erigold/gh3-ns docs/sessions/2026-12-20-joycon-motion-implementation.md (stock 720p normal hbmenu boot, legacy TOML, cold A/B and Joy-Con physical validation)"
+      },
+      "updates_installations": [
+        "cdc70107d79b70643365ddf0d8527a2b7cbca4c5e99371ada88fcbad76d976d7",
+        "2eefc6099493c88182e77ff4fb2f1a5a4a2582f592d14b6420600233da521c4a",
+        "47410300c796692f392dab8f709faba0f9281b2b819320cb3c2e93e0ea6acedd",
+        "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd",
+        "d26d88a6fcd3f86292d6a6a8ccb81f4dbacd3fb8e7198f03c118eb433901465f",
+        "ba3b1ddb0a8220818bb7a3049ec0cf4a77e1a5d7c04081f58fdd100bfe6a0410"
+      ]
+    },
+    {
       "id": "0.5.0-a2d52a3",
       "port_version": "0.5.0-a2d52a3",
       "revision": "x360-multi5",
@@ -64,7 +111,7 @@
           "size": 65706038
         },
         "config": {
-          "file": "gh3.toml",
+          "file": "gh3-2026.12.20.1.toml",
           "sha256": "242814ad8c23e3e779dd041ccc4e1d54d4acb5cc4a194062aa1aac939324f7f1",
           "size": 5879
         },
@@ -110,7 +157,7 @@
           "size": 65599542
         },
         "config": {
-          "file": "gh3.toml",
+          "file": "gh3-2026.12.20.1.toml",
           "sha256": "242814ad8c23e3e779dd041ccc4e1d54d4acb5cc4a194062aa1aac939324f7f1",
           "size": 5879
         },
@@ -134,6 +181,7 @@
     }
   ],
   "known_installations": {
+    "cdc70107d79b70643365ddf0d8527a2b7cbca4c5e99371ada88fcbad76d976d7": "0.5.0-69d4437, Joy-Con motion opt-in and stock Switch defaults (2026.12.21.1)",
     "2eefc6099493c88182e77ff4fb2f1a5a4a2582f592d14b6420600233da521c4a": "0.5.0-a2d52a3, Stock 720p D1-D6 + black-frame fix (2026.12.20.1)",
     "47410300c796692f392dab8f709faba0f9281b2b819320cb3c2e93e0ea6acedd": "0.5.0-d6-bf-fix, Stock 720p D1-D6 + f242b80 validated candidate",
     "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd": "0.5.0-78d777e, macOS ARM64 native Game Builder (RC 2026.12.17.3)",
@@ -141,6 +189,6 @@
     "ba3b1ddb0a8220818bb7a3049ec0cf4a77e1a5d7c04081f58fdd100bfe6a0410": "Windows x64 Game Builder (Phase 5.4.2)"
   },
   "default_build": {
-    "x360-multi5": "0.5.0-a2d52a3"
+    "x360-multi5": "0.5.0-69d4437"
   }
 }
