@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026.12.28.1 · Consolidación Phase 9 · GH3-NS 0.6.0 & Launcher 1.0.0
+
+- Actualiza el build predeterminado `x360-multi5` a **GH3-NS `0.6.0`** (SHA-256 `23414619…53598`, `65,853,494` bytes), consolidando caché híbrida de shaders/pipelines + validación SPIR-V, guardados unificados en 5 idiomas, exportación de `achievements/names.toml`, sensibilidades independientes de Whammy/Star Power y modalidad **Guitar Tap** con fusión 6-DOF en Joy-Con R.
+- Conserva `public_binaries_authorized: false` para el NRO de GH3-NS y archiva la plantilla anterior en `release/gh3-2026.12.21.2.toml` manteniendo compatibilidad de actualización desde versiones `0.5.0-*`.
+- Garantiza en `lib/update-config.js` que las actualizaciones nunca sobrescriban preferencias existentes ni inyecten `input_control_mode` sobre instalaciones previas con `input_guitar_alt`.
+- Incorpora `release/launcher-manifest.json` para el Update Manager de **GH3-NS Launcher `1.0.0`** (SHA-256 `ceed67d4…960846`, `10,354,744` bytes) y enlace opcional al companion app sin volverlo obligatorio.
+
 ## 2026.12.21.2 · Installer estable · Selector de idioma
 
 - Las instalaciones limpias pueden elegir inglés (predeterminado), alemán, francés, español o italiano. El paquete escribe `user_language` en `gh3.toml`. Las actualizaciones conservan el idioma existente.

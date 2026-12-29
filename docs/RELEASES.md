@@ -1,4 +1,24 @@
-# Installer estable 2026.12.21.2
+# Installer estable 2026.12.28.1 (candidato Phase 9)
+
+La versión `2026.12.28.1` selecciona por defecto el candidato consolidado **`0.6.0`** de GH3-NS (Phase 8.1 Shader & Pipeline Cache Preparation + recuperación SPIR-V, Phase 8.2 modalidades de control y sensibilidad independiente de Whammy/Star Power, y Phase 8.2.1 modo **Guitar Tap** + corrección de fusión 6-DOF Joy-Con R) y publica el manifiesto independiente del **GH3-NS Launcher `1.0.0`** en `release/launcher-manifest.json`. [Guía de instalación](INSTALL.md) · [Manifiesto GH3-NS](../release/manifest.json) · [Manifiesto Launcher](../release/launcher-manifest.json)
+
+- `public_binaries_authorized` permanece en **`false`** para GH3-NS (`0.6.0`); el NRO del juego no se distribuye públicamente en GitHub Pages ni en GitHub Releases.
+- La plantilla `release/gh3.toml` (`7.568` bytes, SHA-256 `4ab10fedacc26915b4f4b76757116aeb3be9c137a2934cf33b0ae54df71417c7`) documenta `input_control_mode`, `input_guitar_motion_whammy_sensitivity` y `input_guitar_motion_star_power_sensitivity` manteniendo `Controller` como predeterminado para instalaciones limpias y conservando el fallback automático de `input_guitar_alt` en actualizaciones sin sobrescribir preferencias existentes.
+- El archivo `release/gh3-2026.12.21.2.toml` archiva la plantilla anterior (`6.211` bytes, SHA-256 `5864845f2dbee1925bf257acad0d3e8e940ed4e1908ac0ac89d65d5e9afb674e`) para rollback.
+
+| Componente | Bytes | SHA-256 |
+|---|---:|---|
+| `builds/gh3-nx-0.6.0.nro` (privado) | 65.853.494 | `234146193d5708a07f863a7abaa740578b7a5b598591b9dc0f7540b0fac53598` |
+| `gh3.toml` (`2026.12.28.1`, modos de control + sensibilidad) | 7.568 | `4ab10fedacc26915b4f4b76757116aeb3be9c137a2934cf33b0ae54df71417c7` |
+| `gh3-ns-launcher.nro` `1.0.0` (GitHub Releases autorizado) | 10.354.744 | `ceed67d450ca6df8817aa1bed8a44659663907d2dea600c3a8730058ac960846` |
+
+### Rollback a 2026.12.21.2
+
+Para volver en consola a `0.5.0-69d4437`, cierra GH3-NS y sustituye `switch/gh3-nx/gh3-nx.nro` por la copia privada de `0.5.0-69d4437` (`cdc70107d79b70643365ddf0d8527a2b7cbca4c5e99371ada88fcbad76d976d7`). Conserva `gh3.toml`, partidas, logros y canciones personalizadas. Para restaurar GitHub Pages, despliega desde el tag `v2026.12.21.2`.
+
+---
+
+# Historial de 2026.12.21.2
 
 El selector escribe el idioma elegido en el TOML del paquete de instalación limpia. El actualizador conserva el idioma existente. El instalador usa el NRO estable de `2026.12.21.1`, `0.5.0-69d4437`. [Guía de instalación](INSTALL.md) · [Validación de idiomas](VALIDATION-LANGUAGE.md)
 

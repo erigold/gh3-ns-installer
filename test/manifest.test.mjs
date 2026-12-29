@@ -86,6 +86,16 @@ test('inventory files hold names, sizes and checksums only', () => {
   }
 });
 
+test('launcher manifest structure, HTTPS artifact URL, and SHA-256 format', () => {
+  const lm = JSON.parse(fs.readFileSync(path.join(release, 'launcher-manifest.json'), 'utf8'));
+  assert.equal(lm.schema, 1);
+  assert.equal(lm.product, 'GH3-NS Launcher');
+  assert.match(lm.version, /^\d+\.\d+\.\d+$/);
+  assert.match(lm.url, /^https:\/\/github\.com\/erigold\/gh3-ns-launcher\/releases\/download\/v/);
+  assert.ok(Number.isSafeInteger(lm.size) && lm.size >= 65536 && lm.size <= 32 * 1024 * 1024);
+  assert.match(lm.sha256, HEX64);
+});
+
 test('content audit: tools/check_no_game_content.sh passes on the repository', () => {
   const r = spawnSync('bash', ['tools/check_no_game_content.sh'], { cwd: root, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
