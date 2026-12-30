@@ -142,7 +142,7 @@
           <li>Update Manager with SHA-256 download verification</li>
           <li>Achievements Viewer</li>
           <li>Backup &amp; Restore</li>
-          <li>Support for structurally valid NROs regardless of their SHA-256 catalog status</li>
+          <li>Launches structurally valid GH3-NS builds even when their SHA-256 is not in the known catalog</li>
         </ul>
       </article>
     </div>
@@ -183,7 +183,7 @@
 
       <details class="faq-item">
         <summary>Can I play local multiplayer?</summary>
-        <p>Yes. GH3-NS supports two-player local multiplayer using the game's original local modes (such as Face-Off, Pro Face-Off, Co-op, and Battle) with independent inputs and independent Joy-Con motion sensors for each player. If only one controller is assigned when entering local multiplayer, the Switch's native <strong>Change Grip/Order</strong> screen opens so the second player can join. Online multiplayer is not supported.</p>
+        <p>Yes. GH3-NS supports two-player local multiplayer with independent inputs and independent Joy-Con motion sensors for each player, and opens the Switch's native <strong>Change Grip/Order</strong> screen when only one controller is assigned. Gameplay validation focused on representative Pro Face-Off sessions (with menu access confirmed for Face-Off, Co-op, and Battle); not every local mode has undergone exhaustive end-to-end validation. Online multiplayer is not supported.</p>
       </details>
 
       <details class="faq-item">
@@ -203,7 +203,7 @@
 
       <details class="faq-item">
         <summary>Will updates delete my saves or custom songs?</summary>
-        <p>No. Updating with <strong>Game Updater</strong> on this page or through GH3-NS Launcher's <strong>Update Manager</strong> preserves your game <code>DATA/</code>, saves, profiles, achievements, custom songs, and <code>gh3.toml</code> settings. If you want an extra safety copy before updating, you can use the Launcher's Backup &amp; Restore feature or back up <code>sdmc:/switch/gh3-nx/</code> manually.</p>
+        <p>Updates via <strong>Game Updater</strong> on this page or GH3-NS Launcher's <strong>Update Manager</strong> are designed to preserve your game <code>DATA/</code>, saves, profiles, achievements, custom songs, and <code>gh3.toml</code> settings. Even so, creating a backup beforehand—using the Launcher's Backup &amp; Restore feature or copying <code>sdmc:/switch/gh3-nx/</code> on your computer—is strongly recommended.</p>
       </details>
 
       <details class="faq-item">
