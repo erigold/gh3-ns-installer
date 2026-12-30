@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "manifest_version": "2026.12.29.1",
+  "manifest_version": "2026.12.30.1",
   "distribution": {
-    "status": "stable",
-    "public_binaries_authorized": false,
-    "note": "The listed NRO is a private build. It contains recompiled game code and is excluded from the Pages site. See docs/RELEASES.md."
+    "status": "public",
+    "public_binaries_authorized": true,
+    "note": "Only the verified GH3-NS 0.7.1 release NRO is published through GitHub Releases and the installer. Installation requires the original Multi5 game files."
   },
   "title": {
     "name": "Guitar Hero III: Legends of Rock",
@@ -42,6 +42,57 @@
     }
   ],
   "builds": [
+    {
+      "id": "0.7.1",
+      "port_version": "0.7.1",
+      "revision": "x360-multi5",
+      "config_schema": {
+        "version": 1,
+        "min_compatible": 1
+      },
+      "source": {
+        "repo": "erigold/gh3-ns",
+        "commit": "87470a3437e2949c16c0763b4d4c2f6df9862807",
+        "release": "https://github.com/erigold/gh3-ns/releases/tag/v0.7.1",
+        "builder": "GCC 15.2.0 ARM64 (gh3-switch-clang), versioned packaging of the hardware-validated rendering hotfix"
+      },
+      "files": {
+        "nro": {
+          "file": "builds/gh3-nx-0.7.1.nro",
+          "sha256": "be63761bf34dfe94ec2746de37f619ace797920f24680c0ec27ba6ec3f9f2f8a",
+          "size": 65075254
+        },
+        "config": {
+          "file": "gh3.toml",
+          "sha256": "4ab10fedacc26915b4f4b76757116aeb3be9c137a2934cf33b0ae54df71417c7",
+          "size": 7568
+        },
+        "licenses": {
+          "file": "LICENSES.txt",
+          "sha256": "6f64e9a8005f52b30cfe4c71deb4699ccff0b31b150166072b0f9013a0eb62c5",
+          "size": 63157
+        }
+      },
+      "validation": {
+        "build": "PASS",
+        "hardware": "PASS",
+        "gameplay": "PASS",
+        "evidence": "GH3-NS v0.7.1 rendering hotfix validation on physical Nintendo Switch"
+      },
+      "updates_installations": [
+        "27975200e72f7b7598016e0472b4c96ebd21160b034dd1e2cf171ca9a6527358",
+        "234146193d5708a07f863a7abaa740578b7a5b598591b9dc0f7540b0fac53598",
+        "acfedc28a755876252c47a1e878d123225d88ed4f81171196abf512e93a810e4",
+        "a30e6348bbef9644d0487fad23c78f3e7aa8973412759e718f66bff9e478c5f2",
+        "15fb8e5b5ee90c3eeeee78761e35dd0e0c6be616f25b7511730a0123eac1b22d",
+        "cdc70107d79b70643365ddf0d8527a2b7cbca4c5e99371ada88fcbad76d976d7",
+        "2eefc6099493c88182e77ff4fb2f1a5a4a2582f592d14b6420600233da521c4a",
+        "47410300c796692f392dab8f709faba0f9281b2b819320cb3c2e93e0ea6acedd",
+        "3c562b4a471c0d83c4c97c0c62307abe9cc29cebd2f902ed48ed680c46732efd",
+        "d26d88a6fcd3f86292d6a6a8ccb81f4dbacd3fb8e7198f03c118eb433901465f",
+        "ba3b1ddb0a8220818bb7a3049ec0cf4a77e1a5d7c04081f58fdd100bfe6a0410"
+      ]
+    },
     {
       "id": "0.7.0",
       "port_version": "0.7.0",
@@ -282,6 +333,7 @@
     }
   ],
   "known_installations": {
+    "be63761bf34dfe94ec2746de37f619ace797920f24680c0ec27ba6ec3f9f2f8a": "0.7.1, Downloaded Songs rendering hotfix (2026.12.30.1)",
     "27975200e72f7b7598016e0472b4c96ebd21160b034dd1e2cf171ca9a6527358": "0.7.0, Two-player local multiplayer, native Change Grip/Order, independent Joy-Con motion controls (2026.12.29.1)",
     "234146193d5708a07f863a7abaa740578b7a5b598591b9dc0f7540b0fac53598": "0.6.0, Phase 9 consolidated release: hybrid shader cache, Multi5 saves, achievements export, Guitar Tap + 6-DOF fused Whammy (2026.12.28.1)",
     "acfedc28a755876252c47a1e878d123225d88ed4f81171196abf512e93a810e4": "0.5.0-p821-guitar-tap, Phase 8.2.1 Guitar Tap + 6-DOF fused Whammy candidate",
@@ -295,6 +347,6 @@
     "ba3b1ddb0a8220818bb7a3049ec0cf4a77e1a5d7c04081f58fdd100bfe6a0410": "Windows x64 Game Builder (Phase 5.4.2)"
   },
   "default_build": {
-    "x360-multi5": "0.7.0"
+    "x360-multi5": "0.7.1"
   }
 }

@@ -1,3 +1,9 @@
+# Installer estable 2026.12.30.1 (GH3-NS 0.7.1)
+
+Game Installer y Game Updater seleccionan GH3-NS `0.7.1` para Multi5. GitHub Pages sirve el mismo NRO de GitHub Releases tras comprobar el tamaño y SHA-256 del manifiesto. Game Updater genera un ZIP con el NRO, los avisos de licencia y las instrucciones de instalación. [Release de GH3-NS](https://github.com/erigold/gh3-ns/releases/tag/v0.7.1) · [Manifiesto](../release/manifest.json)
+
+---
+
 # Installer estable 2026.12.29.1 (GH3-NS 0.7.0 & Launcher 1.0.1 — Mantenimiento)
 
 La versión `2026.12.29.1` selecciona por defecto **GH3-NS `0.7.0`** (multijugador local de dos jugadores, soporte nativo Change Grip/Order, entradas independientes en las tres modalidades de control y sensores Joy-Con independientes por jugador), actualiza `release/launcher-manifest.json` a **GH3-NS Launcher `1.0.1`** (icono oficial, soporte de arranque para compilaciones estructuralmente válidas de GH3-NS con SHA-256 desconocido y entrada de catálogo `0.7.0`), e incorpora las secciones de Features y FAQ en la web estática. [Guía de instalación](INSTALL.md) · [Manifiesto GH3-NS](../release/manifest.json) · [Manifiesto Launcher](../release/launcher-manifest.json)

@@ -67,9 +67,14 @@ test('local NRO, when present, is a valid NRO0 and git-ignored', (t) => {
   }
 });
 
-test('public distribution stays off until explicitly authorised', () => {
-  assert.equal(manifest.distribution.public_binaries_authorized, false);
-  assert.notEqual(manifest.distribution.status, 'public');
+test('the public installer selects the verified GH3-NS release NRO', () => {
+  assert.equal(manifest.distribution.public_binaries_authorized, true);
+  assert.equal(manifest.distribution.status, 'public');
+  const build = manifest.builds.find((b) => b.id === manifest.default_build['x360-multi5']);
+  assert.match(build.id, /^\d+\.\d+\.\d+$/);
+  assert.equal(build.files.nro.file, `builds/gh3-nx-${build.id}.nro`);
+  assert.equal(build.source.release, `https://github.com/erigold/gh3-ns/releases/tag/v${build.id}`);
+  assert.equal(manifest.known_installations[build.files.nro.sha256]?.split(',')[0], build.id);
 });
 
 test('inventory files hold names, sizes and checksums only', () => {

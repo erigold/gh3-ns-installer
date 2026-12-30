@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026.12.30.1 · GH3-NS 0.7.1
+
+- Selecciona GH3-NS `0.7.1` para instalaciones y actualizaciones Multi5. Pages copia el NRO de GitHub Releases después de verificar su tamaño y SHA-256.
+
 ## 2026.12.29.1 · Publicación final coordinada · GH3-NS 0.7.0 & Launcher 1.0.1
 
 - Actualiza el build predeterminado `x360-multi5` a **GH3-NS `0.7.0`** (SHA-256 `27975200…27358`, `65,075,254` bytes): multijugador local de dos jugadores, Change Grip/Order nativo, entradas independientes en Controller / Guitar Strumming / Guitar Tap y sensores de movimiento Joy-Con independientes por jugador.

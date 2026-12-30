@@ -53,6 +53,29 @@ jobs:
       - name: Proprietary-content gate (site)
         run: bash tools/check_no_game_content.sh out/site
 
+      - name: Stage the verified public GH3-NS release NRO
+        if: inputs.publish && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          manifest=out/site/release/manifest.json
+          if ! jq -e '.distribution.public_binaries_authorized == true' "$manifest" >/dev/null; then
+            exit 0
+          fi
+          version=$(jq -er '.default_build["x360-multi5"] | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' "$manifest")
+          asset="gh3-nx-$version.nro"
+          spec=$(jq -ec --arg version "$version" --arg file "builds/$asset" '
+            .builds[] | select(.id == $version and .revision == "x360-multi5") |
+            .files.nro | select(.file == $file)
+          ' "$manifest")
+          size=$(jq -er '.size | numbers' <<< "$spec")
+          hash=$(jq -er '.sha256 | select(test("^[0-9a-f]{64}$"))' <<< "$spec")
+          destination="out/site/release/builds/$asset"
+          mkdir -p "$(dirname "$destination")"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$destination" "https://github.com/erigold/gh3-ns/releases/download/v$version/$asset"
+          test "$(stat -c %s "$destination")" = "$size"
+          printf '%s  %s\n' "$hash" "$destination" | sha256sum -c -
+
       - uses: actions/upload-pages-artifact@v3
         if: inputs.publish && github.ref == 'refs/heads/main'
         with:
