@@ -1,8 +1,8 @@
-# GH3 Switch — Web Installer (`2026.12.28.1`)
+# GH3 Switch — Web Installer (`2026.12.29.1`)
 
-Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo Switch (port `gh3-nx` / **GH3-NS `0.6.0`**). Todo se procesa localmente en tu navegador; tus archivos originales del juego nunca se suben a ningún servidor.
+Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo Switch (port `gh3-nx` / **GH3-NS `0.7.0`**). Todo se procesa localmente en tu navegador; tus archivos originales del juego nunca se suben a ningún servidor.
 
-**Installer estable `2026.12.28.1`.** Empaqueta **GH3-NS `0.6.0`** (caché híbrida de shaders/pipelines + recuperación SPIR-V, guardados unificados en 5 idiomas, exportación de logros `names.toml`, modalidades `Controller`, `Guitar Strumming` y `Guitar Tap` con fusión 6-DOF de Whammy y sensibilidad independiente) y sirve el manifiesto de actualizaciones de **GH3-NS Launcher `1.0.0`**. El sitio estático público valida tu disco, comprueba su inventario y ofrece el conversor de canciones personalizadas (`public_binaries_authorized: false`: la generación del ZIP con NRO requiere una copia local privada con el NRO verificado). [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
+**Installer estable `2026.12.29.1` (mantenimiento).** Empaqueta **GH3-NS `0.7.0`** (multijugador local de dos jugadores, Change Grip/Order nativo, sensores Joy-Con independientes por jugador, caché híbrida de shaders/pipelines + recuperación SPIR-V, guardados unificados en 5 idiomas, exportación de logros `names.toml`, modalidades `Controller`, `Guitar Strumming` y `Guitar Tap`), sirve el manifiesto de actualizaciones de **GH3-NS Launcher `1.0.1`** e incluye secciones de Features y FAQ en la web. El sitio estático público valida tu disco, comprueba su inventario y ofrece el conversor de canciones personalizadas (`public_binaries_authorized: false`: la generación del ZIP con NRO requiere una copia local privada con el NRO verificado). [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
 
 ## Requisitos (archivos originales del usuario)
 
@@ -15,7 +15,7 @@ Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo 
 2. **Game Updater (actualización preservando datos):** Selecciona el `default.xex` de tu instalación y descarga `gh3-switch-update.zip`.
    - El ZIP de actualización conserva intacto tu `gh3.toml` existente, modalidad de control (incluido el fallback histórico `input_guitar_alt = true` si `input_control_mode` está ausente), idioma, partidas guardadas, perfiles, logros y canciones personalizadas.
    - En modo carpeta (experimental), el actualizador añade solo las claves nuevas faltantes sin sobrescribir preferencias personalizadas ni inyectar `input_control_mode` sobre `input_guitar_alt`.
-3. **GH3-NS Launcher (opcional):** Puedes descargar [GH3-NS Launcher `1.0.0`](https://github.com/erigold/gh3-ns-launcher/releases/latest) para gestionar controles (`Controller` / `Guitar Strumming` / `Guitar Tap`), sensibilidades, idioma, canciones por Wi-Fi, logros, backups y actualizaciones. GH3-NS funciona de forma independiente sin el launcher.
+3. **GH3-NS Launcher (opcional):** Puedes descargar [GH3-NS Launcher `1.0.1`](https://github.com/erigold/gh3-ns-launcher/releases/latest) para gestionar controles (`Controller` / `Guitar Strumming` / `Guitar Tap`), sensibilidades, idioma, canciones por Wi-Fi, logros, backups y actualizaciones. GH3-NS funciona de forma independiente sin el launcher.
 4. **Custom Song Converter:** Convierte carpetas de Clone Hero localmente con Pyodide y WebAssembly y cópialas a `sdmc:/switch/gh3-nx/gh3/0000000000000000/415607F7/00000002/`.
 
 La descarga de `.zip` es el método validado; la escritura directa a la microSD continúa marcada como experimental.

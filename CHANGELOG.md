@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026.12.29.1 · Publicación final coordinada · GH3-NS 0.7.0 & Launcher 1.0.1
+
+- Actualiza el build predeterminado `x360-multi5` a **GH3-NS `0.7.0`** (SHA-256 `27975200…27358`, `65,075,254` bytes): multijugador local de dos jugadores, Change Grip/Order nativo, entradas independientes en Controller / Guitar Strumming / Guitar Tap y sensores de movimiento Joy-Con independientes por jugador.
+- Actualiza `release/launcher-manifest.json` a **GH3-NS Launcher `1.0.1`** (SHA-256 `32cbd389…028b0`, `10,380,978` bytes): icono oficial integrado en ASET, arranque de compilaciones estructuralmente válidas de GH3-NS independientemente del catálogo SHA-256 y entrada de catálogo para `0.7.0`.
+- Añade las secciones informativas **Features** y **Frequently Asked Questions (FAQ)** en la web estática del instalador manteniendo intacto el flujo de generación de paquetes.
+- Conserva `public_binaries_authorized: false` para el NRO de GH3-NS y el esquema `gh3.toml` v1 sin claves nuevas.
+
 ## 2026.12.28.1 · Consolidación Phase 9 · GH3-NS 0.6.0 & Launcher 1.0.0
 
 - Actualiza el build predeterminado `x360-multi5` a **GH3-NS `0.6.0`** (SHA-256 `23414619…53598`, `65,853,494` bytes), consolidando caché híbrida de shaders/pipelines + validación SPIR-V, guardados unificados en 5 idiomas, exportación de `achievements/names.toml`, sensibilidades independientes de Whammy/Star Power y modalidad **Guitar Tap** con fusión 6-DOF en Joy-Con R.

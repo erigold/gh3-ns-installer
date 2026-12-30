@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "product": "GH3-NS Launcher",
-  "version": "1.0.0",
-  "url": "https://github.com/erigold/gh3-ns-launcher/releases/download/v1.0.0/gh3-ns-launcher.nro",
-  "size": 10354744,
-  "sha256": "ceed67d450ca6df8817aa1bed8a44659663907d2dea600c3a8730058ac960846",
-  "notes": "GH3-NS Launcher 1.0.0: Controller/Guitar Strumming/Guitar Tap settings, motion sensitivity, wireless custom songs, updates, achievements, and backup/restore.",
+  "version": "1.0.1",
+  "url": "https://github.com/erigold/gh3-ns-launcher/releases/download/v1.0.1/gh3-ns-launcher.nro",
+  "size": 10380978,
+  "sha256": "32cbd3893d66cdca1259448df774d50c9a738eb428e154e2ef6cc222c3d028b0",
+  "notes": "GH3-NS Launcher 1.0.1: official application icon, launching structurally valid GH3-NS builds regardless of SHA-256 catalog status, and GH3-NS 0.7.0 support while preserving update integrity verification.",
   "min_launcher_version": "0.4.0",
   "min_hos_version": "16.0.0"
 }
