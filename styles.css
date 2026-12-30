@@ -8,7 +8,23 @@ nav { display:flex; gap:8px; flex-wrap:wrap; margin: 12px 0; }
 nav a { color:var(--fg); text-decoration:none; padding:6px 12px; border-radius:6px; background:var(--card); }
 nav a.active { background: var(--accent); color:#000; }
 .notice { background:#3a2f00; border-left:4px solid var(--accent); padding:8px 12px; border-radius:4px; }
-.tool { background:var(--card); border-radius:10px; padding: 8px 20px 20px; margin: 16px 0; }
+.tool, .info-section { background:var(--card); border-radius:10px; padding: 8px 20px 20px; margin: 16px 0; }
+.info-section { padding-top: 12px; scroll-margin-top: 12px; }
+.info-section h2 { margin: 8px 0 6px; }
+.section-intro { color: var(--muted); margin: 0 0 12px; }
+.feature-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.feature-card { background:#2a2636; border-radius:8px; padding: 14px 16px; border-top: 3px solid var(--accent); }
+.feature-card.secondary { border-top-color: #6f6696; }
+.feature-card h3 { margin: 0 0 2px; }
+.feature-role { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.feature-list { margin: 0; padding-left: 18px; }
+.feature-list li { margin: 5px 0; }
+.faq-list { display:flex; flex-direction:column; gap: 8px; margin-top: 10px; }
+.faq-item { background:#2a2636; border-radius:8px; padding: 10px 14px; }
+.faq-item summary { cursor:pointer; font-weight:600; color: var(--fg); list-style-position: outside; margin-left: 14px; }
+.faq-item[open] summary { color: var(--accent); margin-bottom: 8px; }
+.faq-item p { margin: 0; color: #d4d0df; line-height: 1.55; }
+.faq-item code { word-break: break-word; }
 .row { display:flex; gap:10px; flex-wrap:wrap; margin: 8px 0; }
 .button, button { display:inline-block; cursor:pointer; border:0; border-radius:6px; padding:9px 14px; font:inherit;
   background:var(--accent); color:#000; font-weight:600; }
@@ -34,3 +50,8 @@ progress { width: 50%; vertical-align: middle; }
 code { background:#100e15; padding:1px 4px; border-radius:3px; }
 footer { color: var(--muted); font-size: 13px; padding-bottom: 24px; }
 a { color: var(--accent); }
+@media (max-width: 520px) {
+  .tool, .info-section { padding: 10px 14px 16px; }
+  .feature-card { padding: 12px 14px; }
+  .faq-item { padding: 10px 12px; }
+}

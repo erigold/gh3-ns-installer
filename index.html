@@ -15,6 +15,8 @@
     <a href="#installer" data-tab="installer">Game Installer</a>
     <a href="#updater" data-tab="updater">Game Updater</a>
     <a href="converter/">Custom Song Converter</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
   </nav>
   <p id="channel" class="notice" hidden></p>
 </header>
@@ -108,6 +110,106 @@
     <div class="finished" data-role="finished" hidden>
       <h3>3. On the Switch</h3>
       <p>Extract the ZIP to a temporary folder and copy its three files into the existing <code>switch/gh3-nx/</code> folder on the microSD. Then start the game as usual.</p>
+    </div>
+  </section>
+
+  <section id="features" class="info-section" aria-labelledby="features-heading">
+    <h2 id="features-heading">Features</h2>
+    <p class="section-intro">GH3-NS runs the game natively on Nintendo Switch, while GH3-NS Launcher is an optional standalone companion app for managing settings, custom songs, updates, and backups.</p>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <h3>GH3-NS</h3>
+        <p class="feature-role">Game runtime (<code>gh3-nx.nro</code>)</p>
+        <ul class="feature-list">
+          <li>Native Nintendo Switch execution</li>
+          <li>30 FPS handheld gameplay at stock frequencies</li>
+          <li>Two-player local multiplayer</li>
+          <li>Native Change Grip/Order support</li>
+          <li>Controller, Guitar Strumming, and Guitar Tap modes</li>
+          <li>Joy-Con motion controls for Whammy and Star Power</li>
+          <li>Independent multiplayer motion controls</li>
+          <li>Custom song support</li>
+          <li>Multi-language support (English, Deutsch, Français, Español, Italiano)</li>
+        </ul>
+      </article>
+      <article class="feature-card secondary">
+        <h3>GH3-NS Launcher</h3>
+        <p class="feature-role">Optional companion app (<a href="https://github.com/erigold/gh3-ns-launcher/releases/latest"><code>gh3-ns-launcher.nro</code></a>)</p>
+        <ul class="feature-list">
+          <li>Settings Manager</li>
+          <li>Custom Songs Manager</li>
+          <li>Wireless Transfer over local Wi-Fi</li>
+          <li>Update Manager with SHA-256 download verification</li>
+          <li>Achievements Viewer</li>
+          <li>Backup &amp; Restore</li>
+          <li>Support for structurally valid NROs regardless of their SHA-256 catalog status</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="info-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions (FAQ)</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Why does GH3-NS have a separate Launcher?</summary>
+        <p>GH3-NS Launcher is a standalone companion app designed to centralize management tools—such as settings, custom songs, wireless transfer, updates, achievements, and backups—without adding extra menus or overhead to the game runtime itself. Keeping those utilities separate lets <code>gh3-nx.nro</code> stay focused on running the game.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is the Launcher required to play?</summary>
+        <p>No. The Launcher is completely optional. You can launch <code>gh3-nx.nro</code> directly from the Homebrew Menu in Application Mode, edit <code>gh3.toml</code> manually, and copy custom songs directly to your microSD card without installing the Launcher.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does the Launcher affect game performance?</summary>
+        <p>No. The Launcher is an independent homebrew application that hands control over to <code>gh3-nx.nro</code> and exits when starting the game. It does not run in the background during gameplay and has no effect on frame rate, frametimes, or audio.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Why do I need to generate my own game NRO?</summary>
+        <p>GH3-NS does not distribute any copyrighted game code or assets from <em>Guitar Hero III</em>. Because the Switch executable is derived from the original Xbox 360 game, you must provide your own legally obtained copy to build <code>gh3-nx.nro</code> from source or package your installation with this installer. Everything in this web installer runs locally in your browser; your game files are never uploaded.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What original game files do I need?</summary>
+        <p>You need your own legally obtained Xbox 360 <strong>USA/Europe Multi5</strong> copy of <em>Guitar Hero III: Legends of Rock</em>—either as a disc image (<code>.iso</code>, <code>.xiso</code>, <code>.img</code>) or an extracted folder containing <code>default.xex</code> (10,858,496 bytes) and the complete <code>DATA/</code> folder (658 files). Other releases such as <code>USA Rev 1</code>, modified copies, or incomplete dumps are not supported.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does GH3-NS require overclocking?</summary>
+        <p>No. GH3-NS runs at stock Nintendo Switch frequencies without overclocking. Handheld gameplay at 720p has been validated at 30 FPS on stock clocks in representative single-player and two-player sessions, though 30 FPS is not guaranteed across every venue or in Docked mode.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I play local multiplayer?</summary>
+        <p>Yes. GH3-NS supports two-player local multiplayer using the game's original local modes (such as Face-Off, Pro Face-Off, Co-op, and Battle) with independent inputs and independent Joy-Con motion sensors for each player. If only one controller is assigned when entering local multiplayer, the Switch's native <strong>Change Grip/Order</strong> screen opens so the second player can join. Online multiplayer is not supported.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Which controllers are supported?</summary>
+        <p>Standard full Nintendo Switch controllers are supported: paired dual Joy-Con (L+R), Nintendo Switch Pro Controller (and compatible Pro-style controllers), and Handheld mode. All three control modes—<strong>Controller</strong>, <strong>Guitar Strumming</strong>, and <strong>Guitar Tap</strong>—work in both single-player and two-player play, and paired Joy-Con provide independent physical motion controls for Whammy and Star Power. Single horizontal Joy-Con play and motion strumming are not supported.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I install custom songs?</summary>
+        <p>Yes. You can convert Clone Hero song folders locally in your browser with the <a href="converter/">Custom Song Converter</a> and copy them into <code>sdmc:/switch/gh3-nx/gh3/0000000000000000/415607F7/00000002/</code>, or install and manage them over local Wi-Fi using GH3-NS Launcher's Custom Songs Manager and Wireless Transfer.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I play offline?</summary>
+        <p>Yes. Once installed on your microSD card, GH3-NS runs completely offline with no internet connection required. Network access is only used if you optionally check for updates or transfer custom songs over local Wi-Fi with the Launcher.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Will updates delete my saves or custom songs?</summary>
+        <p>No. Updating with <strong>Game Updater</strong> on this page or through GH3-NS Launcher's <strong>Update Manager</strong> preserves your game <code>DATA/</code>, saves, profiles, achievements, custom songs, and <code>gh3.toml</code> settings. If you want an extra safety copy before updating, you can use the Launcher's Backup &amp; Restore feature or back up <code>sdmc:/switch/gh3-nx/</code> manually.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is GH3-NS an official Guitar Hero release?</summary>
+        <p>No. GH3-NS, GH3-NS Launcher, and this installer are unofficial open-source fan projects distributed under GPL-3.0. They are not affiliated with, endorsed by, or associated with Activision, Neversoft, Microsoft, or Nintendo.</p>
+      </details>
     </div>
   </section>
 </main>
