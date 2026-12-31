@@ -1,3 +1,9 @@
+# Installer estable 2026.12.30.2 (GH3-NS Launcher 1.0.2)
+
+El manifiesto del Launcher ofrece `1.0.2` mediante Update Manager y verifica el NRO de GitHub Releases de 10 360 498 bytes con SHA-256 `59c43dd1d3cce47bc8dac9aadd184962f9e7c3bada9c7ec7a00ea67b1cf2af42`. El instalador sigue sirviendo GH3-NS `0.7.1` para Multi5. [Release del Launcher](https://github.com/erigold/gh3-ns-launcher/releases/tag/v1.0.2) · [Manifiesto del Launcher](../release/launcher-manifest.json)
+
+---
+
 # Installer estable 2026.12.30.1 (GH3-NS 0.7.1)
 
 Game Installer y Game Updater seleccionan GH3-NS `0.7.1` para Multi5. GitHub Pages sirve el mismo NRO de GitHub Releases tras comprobar el tamaño y SHA-256 del manifiesto. Game Updater genera un ZIP con el NRO, los avisos de licencia y las instrucciones de instalación. [Release de GH3-NS](https://github.com/erigold/gh3-ns/releases/tag/v0.7.1) · [Manifiesto](../release/manifest.json)

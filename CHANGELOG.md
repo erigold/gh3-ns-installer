@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026.12.30.2 · GH3-NS Launcher 1.0.2
+
+- Ofrece Launcher `1.0.2` mediante Update Manager. La versión corrige los ajustes de movimiento y sensibilidad, conserva Guitar Tap al cambiar efectos compatibles y permite iniciar compilaciones compatibles sin registrar su huella. [Release del Launcher](https://github.com/erigold/gh3-ns-launcher/releases/tag/v1.0.2)
+- El instalador y el actualizador sirven GH3-NS `0.7.1` para Multi5. [Manifiesto del juego](release/manifest.json)
+
 ## 2026.12.30.1 · GH3-NS 0.7.1
 
 - Selecciona GH3-NS `0.7.1` para instalaciones y actualizaciones Multi5. Pages copia el NRO de GitHub Releases después de verificar su tamaño y SHA-256.

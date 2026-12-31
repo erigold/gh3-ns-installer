@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "product": "GH3-NS Launcher",
-  "version": "1.0.1",
-  "url": "https://github.com/erigold/gh3-ns-launcher/releases/download/v1.0.1/gh3-ns-launcher.nro",
-  "size": 10380978,
-  "sha256": "32cbd3893d66cdca1259448df774d50c9a738eb428e154e2ef6cc222c3d028b0",
-  "notes": "GH3-NS Launcher 1.0.1: official application icon, launching structurally valid GH3-NS builds regardless of SHA-256 catalog status, and GH3-NS 0.7.0 support while preserving update integrity verification.",
+  "version": "1.0.2",
+  "url": "https://github.com/erigold/gh3-ns-launcher/releases/download/v1.0.2/gh3-ns-launcher.nro",
+  "size": 10360498,
+  "sha256": "59c43dd1d3cce47bc8dac9aadd184962f9e7c3bada9c7ec7a00ea67b1cf2af42",
+  "notes": "Keep Guitar Tap selected when toggling compatible Joy-Con effects, adjust Whammy and Star Power independently, and launch compatible local GH3-NS builds without requiring a registered fingerprint.",
   "min_launcher_version": "0.4.0",
   "min_hos_version": "16.0.0"
 }

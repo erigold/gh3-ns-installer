@@ -1,8 +1,8 @@
-# GH3 Switch — Web Installer (`2026.12.30.1`)
+# GH3 Switch — Web Installer (`2026.12.30.2`)
 
 Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo Switch (port `gh3-nx` / **GH3-NS `0.7.1`**). El navegador procesa tus archivos originales del juego de forma local.
 
-**Installer estable `2026.12.30.1` (mantenimiento).** El instalador y el actualizador empaquetan el NRO verificado de **GH3-NS `0.7.1`**, que corrige la corrupción gráfica en Downloaded Songs. El sitio valida tu copia del juego y ofrece el conversor de canciones personalizadas. [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
+**Installer estable `2026.12.30.2`.** El instalador y el actualizador empaquetan el NRO verificado de **GH3-NS `0.7.1`** y ofrecen **Launcher `1.0.2`** como aplicación complementaria. El sitio valida tu copia del juego y ofrece el conversor de canciones personalizadas. [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
 
 ## Requisitos (archivos originales del usuario)
 
@@ -15,7 +15,7 @@ Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo 
 2. **Game Updater (actualización preservando datos):** Selecciona el `default.xex` de tu instalación y descarga `gh3-switch-update.zip`.
    - El ZIP de actualización conserva intacto tu `gh3.toml` existente, modalidad de control (incluido el fallback histórico `input_guitar_alt = true` si `input_control_mode` está ausente), idioma, partidas guardadas, perfiles, logros y canciones personalizadas.
    - En modo carpeta (experimental), el actualizador añade solo las claves nuevas faltantes sin sobrescribir preferencias personalizadas ni inyectar `input_control_mode` sobre `input_guitar_alt`.
-3. **GH3-NS Launcher (opcional):** Puedes descargar [GH3-NS Launcher `1.0.1`](https://github.com/erigold/gh3-ns-launcher/releases/latest) para gestionar controles (`Controller` / `Guitar Strumming` / `Guitar Tap`), sensibilidades, idioma, canciones por Wi-Fi, logros, backups y actualizaciones. GH3-NS funciona de forma independiente sin el launcher.
+3. **GH3-NS Launcher (opcional).** Puedes descargar la versión `1.0.2` para gestionar controles (`Controller` / `Guitar Strumming` / `Guitar Tap`), efectos y sensibilidades de Joy-Con, canciones por Wi-Fi, logros, backups y actualizaciones. [GH3-NS Launcher 1.0.2](https://github.com/erigold/gh3-ns-launcher/releases/tag/v1.0.2)
 4. **Custom Song Converter:** Convierte carpetas de Clone Hero localmente con Pyodide y WebAssembly y cópialas a `sdmc:/switch/gh3-nx/gh3/0000000000000000/415607F7/00000002/`.
 
 La descarga de `.zip` es el método validado; la escritura directa a la microSD continúa marcada como experimental.
