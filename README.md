@@ -1,8 +1,8 @@
-# GH3 Switch — Web Installer (`2026.12.30.2`)
+# GH3 Switch — Web Installer (`2026.12.31.1`)
 
-Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo Switch (port `gh3-nx` / **GH3-NS `0.7.1`**). El navegador procesa tus archivos originales del juego de forma local.
+Instalador web no oficial de **Guitar Hero III: Legends of Rock** para Nintendo Switch (port `gh3-nx` / **GH3-NS `0.7.2`**). El navegador procesa tus archivos originales del juego de forma local.
 
-**Installer estable `2026.12.30.2`.** El instalador y el actualizador empaquetan el NRO verificado de **GH3-NS `0.7.1`** y ofrecen **Launcher `1.0.2`** como aplicación complementaria. El sitio valida tu copia del juego y ofrece el conversor de canciones personalizadas. [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
+**Installer estable `2026.12.31.1`.** El instalador y el actualizador empaquetan el NRO verificado de **GH3-NS `0.7.2`** (corrección de corrupción gráfica al reanudar tras pausas prolongadas y cobertura completa de *Downloaded Songs*) y ofrecen **Launcher `1.0.2`** como aplicación complementaria. El sitio valida tu copia del juego y ofrece el conversor de canciones personalizadas. [Guía de instalación](docs/INSTALL.md) · [Manifiesto](release/manifest.json)
 
 ## Requisitos (archivos originales del usuario)
 

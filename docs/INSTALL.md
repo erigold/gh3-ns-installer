@@ -4,7 +4,7 @@
 
 - Usa tu propia copia para Xbox 360 del disco USA/Europe de cinco idiomas. Puedes seleccionar la ISO, la carpeta extraída o `default.xex` y `DATA/` por separado. El instalador comprueba el SHA-256 del XEX y los tamaños y CRC-32 de los 658 archivos de `DATA/`. [Revisión y huellas](../release/manifest.json)
 - Usa la microSD de una Switch que ya pueda abrir Homebrew Menu en **Application Mode**.
-- Usa el instalador web oficial. El navegador descarga y verifica el NRO publicado de GH3-NS `0.7.1` antes de incorporarlo al ZIP. [Instalador web](https://erigold.github.io/gh3-ns-installer/) · [Componentes de la versión](RELEASES.md)
+- Usa el instalador web oficial. El navegador descarga y verifica el NRO publicado de GH3-NS `0.7.2` antes de incorporarlo al ZIP. [Instalador web](https://erigold.github.io/gh3-ns-installer/) · [Componentes de la versión](RELEASES.md)
 
 ## Instalar con el ZIP
 

@@ -1,3 +1,9 @@
+# Installer estable 2026.12.31.1 (GH3-NS 0.7.2)
+
+Game Installer y Game Updater seleccionan **GH3-NS `0.7.2`** (`65 075 254` bytes, SHA-256 `249ade86cdc435a750d279f10d6699099d22589d4c0ef982324efa631ef7c722`) para Multi5, corrigiendo la corrupción gráfica intermitente al reanudar tras pausas prolongadas y sustituyendo el workaround `0ab30a6` de `0.7.1`. GitHub Pages sirve el NRO publicado en GitHub Releases tras comprobar su tamaño y SHA-256. **GH3-NS Launcher `1.0.2`** permanece sin cambios. [Release de GH3-NS](https://github.com/erigold/gh3-ns/releases/tag/v0.7.2) · [Manifiesto](../release/manifest.json)
+
+---
+
 # Installer estable 2026.12.30.2 (GH3-NS Launcher 1.0.2)
 
 El manifiesto del Launcher ofrece `1.0.2` mediante Update Manager y verifica el NRO de GitHub Releases de 10 360 498 bytes con SHA-256 `59c43dd1d3cce47bc8dac9aadd184962f9e7c3bada9c7ec7a00ea67b1cf2af42`. El instalador sigue sirviendo GH3-NS `0.7.1` para Multi5. [Release del Launcher](https://github.com/erigold/gh3-ns-launcher/releases/tag/v1.0.2) · [Manifiesto del Launcher](../release/launcher-manifest.json)

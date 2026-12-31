@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026.12.31.1 · GH3-NS 0.7.2
+
+- Selecciona **GH3-NS `0.7.2`** (SHA-256 `249ade86…ef7c722`, `65,075,254` bytes) para instalaciones y actualizaciones Multi5, corrigiendo la corrupción gráfica intermitente del HUD, medidor ROCK y pista al reanudar tras pausas prolongadas ([incidencia #2](https://github.com/erigold/gh3-ns/issues/2)) y sustituyendo de raíz el workaround de `0.7.1`. [Release de GH3-NS](https://github.com/erigold/gh3-ns/releases/tag/v0.7.2) · [Manifiesto del juego](release/manifest.json)
+- Mantiene **GH3-NS Launcher `1.0.2`** sin cambios en Update Manager.
+
 ## 2026.12.30.2 · GH3-NS Launcher 1.0.2
 
 - Ofrece Launcher `1.0.2` mediante Update Manager. La versión corrige los ajustes de movimiento y sensibilidad, conserva Guitar Tap al cambiar efectos compatibles y permite iniciar compilaciones compatibles sin registrar su huella. [Release del Launcher](https://github.com/erigold/gh3-ns-launcher/releases/tag/v1.0.2)
